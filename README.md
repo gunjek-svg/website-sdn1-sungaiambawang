@@ -1,23 +1,29 @@
 # Website SD Negeri 1 Sungai Ambawang
 
-Website profil sekolah statis berbasis HTML, CSS, dan JavaScript. Siap dipublikasikan melalui GitHub Pages.
+## Isi paket
+- `index.html` — Beranda
+- `profil.html` — Profil sekolah
+- `program.html` — Program sekolah
+- `berita.html` — Berita sekolah
+- `galeri.html` — Galeri
+- `kontak.html` — Kontak
+- `pengumuman.html` — Pengumuman
+- `css/style.css` — Tampilan seluruh halaman
+- `js/script.js` — Menu seluler dan tahun otomatis
+- `assets/` — Tempat menyimpan foto sekolah
 
-## Menjalankan di komputer
-Buka `index.html` di browser. Untuk pengalaman pengembangan yang lebih baik, gunakan ekstensi Live Server di VS Code.
+## Cara upload ulang ke GitHub
+1. Ekstrak ZIP ini di komputer.
+2. Buka repository `website-sdn1-sungaiambawang` di GitHub.
+3. Masuk ke halaman utama repository.
+4. Pilih **Add file → Upload files**.
+5. Unggah seluruh isi folder ini (bukan folder pembungkusnya). Pastikan `index.html`, `profil.html`, dan file HTML lainnya terlihat di root repository.
+6. Jika diminta, pilih **Commit changes**.
+7. Buka **Settings → Pages**. Pastikan sumber publikasi memakai branch `main` dan folder `/(root)`.
+8. Tunggu GitHub Pages selesai memperbarui website, lalu muat ulang browser dengan Ctrl+F5.
 
-## Mengubah konten
-- Edit teks, menu, profil, berita, dan kontak pada `index.html`.
-- Ubah warna, tata letak, dan tipografi pada `css/style.css`.
-- Interaksi menu dan tahun otomatis berada di `js/script.js`.
-- Simpan foto asli sekolah di folder `assets`, lalu ganti URL gambar contoh pada CSS dengan path file lokal, misalnya `../assets/foto-sekolah.jpg`.
-
-## Publikasi ke GitHub Pages
-1. Buat repository baru di GitHub, misalnya `website-sdn1-sungai-ambawang`.
-2. Unggah seluruh isi folder proyek ini (pastikan `index.html` berada di root repository).
-3. Buka **Settings → Pages**.
-4. Pada **Build and deployment**, pilih **Deploy from a branch**.
-5. Pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
-6. Tunggu proses selesai. GitHub akan menampilkan alamat website pada halaman Pages.
-
-## Catatan sebelum dipublikasikan
-Konten visi, misi, alamat lengkap, email, telepon, dan berita masih berupa teks contoh/placeholder. Ganti dengan data resmi sekolah. Foto saat ini memakai gambar contoh dari Unsplash melalui internet; ganti dengan foto sekolah sendiri agar website lebih autentik. Hindari memuat data pribadi siswa tanpa persetujuan.
+## Catatan
+- Semua menu sudah menggunakan tautan antarhalaman, bukan tautan bagian dalam beranda.
+- Konten contoh yang masih perlu dilengkapi: berita aktual, foto asli sekolah, email, nomor telepon, serta data resmi lain yang belum tersedia.
+- Angka statistik dan identitas pada halaman beranda/profil mengikuti bahan website sebelumnya; periksa kembali sebelum publikasi.
+- Jangan unggah foto atau data pribadi peserta didik tanpa persetujuan yang diperlukan.
