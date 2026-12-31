@@ -5,132 +5,906 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Pendaftaran murid baru SD Negeri 1 Sungai Ambawang">
-<title>Pendaftaran Siswa Baru | SDN 1 Sungai Ambawang</title>
+<meta name="theme-color" content="#123b63">
+<title>Pendaftaran SPMB | SD Negeri 1 Sungai Ambawang</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#243447}
-header{background:#123b63;color:white;padding:25px 16px;text-align:center}
-header h2{margin:0 0 8px}
-header p{margin:0;font-size:14px}
-.container{max-width:720px;margin:25px auto;padding:0 15px}
-.card{background:white;padding:24px;border-radius:12px;box-shadow:0 4px 18px #00000010}
-h3{color:#123b63;margin:22px 0 15px;border-bottom:1px solid #ddd;padding-bottom:9px}
-label{display:block;font-weight:bold;font-size:14px;margin:14px 0 7px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
-textarea{min-height:85px;resize:vertical}
-button{width:100%;padding:14px;background:#123b63;color:white;border:0;border-radius:7px;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.note{background:#eef5fb;padding:13px;border-radius:7px;font-size:13px;line-height:1.5}
-#hasil{text-align:center;margin-top:15px;font-weight:bold;line-height:1.6}
-footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
-#statusBox{padding:16px;border-radius:8px;text-align:center;margin-bottom:18px;font-weight:bold}
-.buka{background:#e7f7ed;color:#176b38}
-.tutup{background:#fff0f0;color:#a12626}
-.check{display:flex;align-items:flex-start;gap:9px;font-weight:normal;line-height:1.5}
-.check input{width:auto;margin-top:3px}
+:root {
+  --navy:#123b63;
+  --deep:#092943;
+  --gold:#d9ad58;
+  --ink:#243447;
+  --muted:#64748b;
+  --soft:#f4f7fa;
+  --line:#e3eaf0;
+  --white:#fff;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  background:#f4f7fa;
+  color:var(--ink);
+}
+
+a {
+  text-decoration:none;
+}
+
+.container {
+  width:min(1120px,calc(100% - 44px));
+  margin:auto;
+}
+
+/* TOPBAR */
+
+.topbar {
+  background:var(--deep);
+  color:#dce6ef;
+  padding:9px 0;
+  font-size:11px;
+}
+
+.topbar-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+/* HEADER */
+
+.header {
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 4px 20px rgba(9,36,61,.08);
+}
+
+.nav-wrap {
+  min-height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--navy);
+  flex-shrink:0;
+}
+
+.brand-logo {
+  width:58px;
+  height:58px;
+  object-fit:contain;
+  display:block;
+  flex-shrink:0;
+}
+
+.brand-text strong,
+.brand-text small {
+  display:block;
+  line-height:1.3;
+}
+
+.brand-text strong {
+  font-size:13px;
+}
+
+.brand-text small {
+  margin-top:4px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.3px;
+}
+
+.nav {
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.nav a {
+  color:#47596b;
+  padding:10px 11px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.nav a:hover,
+.nav a.active {
+  background:#edf3f8;
+  color:var(--navy);
+}
+
+.nav a.nav-cta {
+  background:var(--gold);
+  color:#1b2b3b;
+  margin-left:5px;
+}
+
+.menu-toggle {
+  display:none;
+  border:0;
+  border-radius:8px;
+  background:var(--navy);
+  color:white;
+  padding:8px 13px;
+  font-size:21px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.page-hero {
+  background:
+    radial-gradient(circle at 85% 20%,#d9ad5828,transparent 28%),
+    linear-gradient(120deg,#09243d,#19486e);
+  padding:58px 0 65px;
+  color:white;
+}
+
+.breadcrumb {
+  color:#c7d5e2;
+  font-size:11px;
+  margin-bottom:20px;
+}
+
+.breadcrumb a {
+  color:#f1d39a;
+}
+
+.hero-label {
+  color:#f1d39a;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.page-hero h1 {
+  color:white;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:clamp(34px,5vw,48px);
+  line-height:1.2;
+  margin:13px 0;
+  letter-spacing:-1px;
+}
+
+.page-hero h1 span {
+  color:var(--gold);
+}
+
+.page-hero p {
+  max-width:650px;
+  color:#d8e3ed;
+  font-size:14px;
+  margin:0;
+}
+
+/* FORM SECTION */
+
+.section {
+  padding:55px 0 75px;
+}
+
+.form-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:25px;
+  align-items:start;
+}
+
+.card {
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  border:1px solid var(--line);
+  box-shadow:0 8px 28px rgba(10,40,70,.055);
+}
+
+.form-heading {
+  margin-bottom:25px;
+}
+
+.form-heading .eyebrow {
+  color:#aa7b34;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.8px;
+}
+
+.form-heading h2 {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--navy);
+  font-size:25px;
+  margin:8px 0;
+}
+
+.form-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+
+.note {
+  background:#eef5fb;
+  border:1px solid #dbe8f3;
+  border-radius:9px;
+  padding:14px 16px;
+  color:#38536d;
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:22px;
+}
+
+.note strong {
+  color:var(--navy);
+}
+
+/* STATUS */
+
+#statusBox {
+  padding:16px;
+  border-radius:9px;
+  text-align:center;
+  margin-bottom:20px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.3px;
+}
+
+.buka {
+  background:#e7f7ed;
+  color:#176b38;
+  border:1px solid #c6ebd2;
+}
+
+.tutup {
+  background:#fff0f0;
+  color:#a12626;
+  border:1px solid #f2d0d0;
+}
+
+/* FORM INPUT */
+
+.form-section-title {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--navy);
+  font-size:17px;
+  margin:28px 0 18px;
+  padding-bottom:11px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.form-section-title span {
+  width:29px;
+  height:29px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  background:#edf3f8;
+  color:var(--navy);
+  font-size:12px;
+  flex-shrink:0;
+}
+
+.field-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 18px;
+}
+
+.field-full {
+  grid-column:1/-1;
+}
+
+label {
+  display:block;
+  font-weight:700;
+  font-size:13px;
+  color:#34495e;
+  margin:14px 0 7px;
+}
+
+.required {
+  color:#c0392b;
+}
+
+input,
+select,
+textarea {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  color:var(--ink);
+  background:#fff;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color:#3976a6;
+  box-shadow:0 0 0 3px rgba(57,118,166,.12);
+}
+
+textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color:#a0acb9;
+}
+
+/* CHECKBOX */
+
+.check {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-weight:500;
+  line-height:1.7;
+  margin-top:22px;
+  color:#536579;
+}
+
+.check input {
+  width:17px;
+  height:17px;
+  margin-top:4px;
+  flex-shrink:0;
+  accent-color:var(--navy);
+}
+
+/* BUTTON */
+
+button[type="submit"] {
+  width:100%;
+  padding:15px;
+  background:var(--navy);
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  font-weight:800;
+  margin-top:22px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background:var(--deep);
+  transform:translateY(-1px);
+}
+
+button[type="submit"]:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+#hasil {
+  text-align:center;
+  margin-top:17px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+/* SIDE INFORMATION */
+
+.side-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:23px;
+  margin-bottom:18px;
+  box-shadow:0 6px 20px rgba(10,40,70,.035);
+}
+
+.side-icon {
+  width:43px;
+  height:43px;
+  border-radius:11px;
+  background:#edf3f8;
+  color:var(--navy);
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  margin-bottom:15px;
+}
+
+.side-card h3 {
+  color:var(--navy);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:16px;
+  margin:0 0 9px;
+}
+
+.side-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  margin:0;
+}
+
+.side-highlight {
+  background:var(--navy);
+  color:white;
+  border-radius:14px;
+  padding:23px;
+}
+
+.side-highlight h3 {
+  color:#f1d39a;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:16px;
+  margin:0 0 10px;
+}
+
+.side-highlight p {
+  color:#dce6ef;
+  font-size:12px;
+  line-height:1.8;
+  margin:0;
+}
+
+/* FOOTER */
+
+.footer {
+  background:var(--deep);
+  color:#dce6ef;
+  padding:38px 0 18px;
+}
+
+.footer-main {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:white;
+}
+
+.footer-brand .brand-logo {
+  width:58px;
+  height:58px;
+  object-fit:contain;
+}
+
+.footer-brand strong,
+.footer-brand small {
+  display:block;
+  line-height:1.3;
+}
+
+.footer-brand strong {
+  font-size:13px;
+}
+
+.footer-brand small {
+  font-size:9px;
+  letter-spacing:1.2px;
+  color:#b9c8d5;
+  margin-top:4px;
+}
+
+.footer-main p {
+  font-size:11px;
+  color:#bdcad7;
+}
+
+.footer-home {
+  color:#f1d39a;
+  font-size:11px;
+  font-weight:800;
+}
+
+.footer-bottom {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  border-top:1px solid #ffffff24;
+  margin-top:25px;
+  padding-top:16px;
+  color:#b0bfcc;
+  font-size:10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+  .menu-toggle {
+    display:block;
+  }
+
+  .nav {
+    display:none;
+    position:absolute;
+    top:80px;
+    left:0;
+    right:0;
+    background:white;
+    padding:15px 22px 20px;
+    box-shadow:0 12px 20px #0002;
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .nav.open {
+    display:flex;
+  }
+
+  .nav a {
+    padding:12px;
+  }
+
+  .nav a.nav-cta {
+    margin:5px 0 0;
+    text-align:center;
+  }
+
+  .form-layout {
+    grid-template-columns:1fr;
+  }
+
+  .side-column {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+  }
+}
+
+@media(max-width:680px) {
+  .container {
+    width:calc(100% - 34px);
+  }
+
+  .topbar-right {
+    display:none;
+  }
+
+  .nav-wrap {
+    min-height:72px;
+  }
+
+  .nav {
+    top:72px;
+  }
+
+  .page-hero {
+    padding:45px 0 52px;
+  }
+
+  .section {
+    padding:35px 0 55px;
+  }
+
+  .card {
+    padding:21px 17px;
+  }
+
+  .form-heading h2 {
+    font-size:21px;
+  }
+
+  .field-grid {
+    grid-template-columns:1fr;
+  }
+
+  .field-full {
+    grid-column:auto;
+  }
+
+  .side-column {
+    grid-template-columns:1fr;
+  }
+
+  .footer-main {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .footer-bottom {
+    flex-direction:column;
+    gap:5px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<header>
-<h2>SPMB SD NEGERI 1 SUNGAI AMBAWANG</h2>
-<p>Formulir Penerimaan Murid Baru</p>
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>Selamat datang di website resmi SD Negeri 1 Sungai Ambawang</span>
+    <span class="topbar-right">Berkarakter · Berprestasi · Berbudaya</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container nav-wrap">
+
+    <a class="brand" href="index.html">
+      <img src="assets/galeri/logo.png" alt="Logo Tut Wuri Handayani" class="brand-logo">
+      <div class="brand-text">
+        <strong>SD NEGERI 1</strong>
+        <small>SUNGAI AMBAWANG</small>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+
+    <nav class="nav" id="mainNav">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="program.html">Program</a>
+      <a href="berita.html">Berita</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="bank-soal.html">Bank Soal</a>
+      <a href="administrasi-kelas.html">Administrasi Kelas</a>
+      <a href="pendaftaran.html" class="active">Pendaftaran</a>
+      <a href="pengumuman.html" class="nav-cta">Pengumuman ↗</a>
+    </nav>
+
+  </div>
 </header>
 
-<div class="container">
-<div class="card">
+<main>
 
-<div id="statusBox">Memeriksa status pendaftaran...</div>
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a> / Pendaftaran
+    </div>
 
-<div id="isiForm" style="display:none">
+    <div class="hero-label">PENERIMAAN MURID BARU</div>
+    <h1>Pendaftaran <span>SPMB</span></h1>
+    <p>
+      Selamat datang di layanan pendaftaran murid baru SD Negeri 1 Sungai Ambawang.
+      Silakan lengkapi formulir dengan data yang benar.
+    </p>
+  </div>
+</section>
 
-<div class="note">
-Silakan isi formulir dengan data yang benar. Pastikan nomor WhatsApp orang tua aktif.
-</div>
+<section class="section">
+  <div class="container form-layout">
 
-<form id="formPendaftaran">
+    <div class="card">
 
-<h3>A. Identitas Calon Siswa</h3>
+      <div class="form-heading">
+        <div class="eyebrow">FORMULIR ONLINE</div>
+        <h2>Penerimaan Murid Baru</h2>
+        <p>Lengkapi identitas calon siswa dan orang tua/wali.</p>
+      </div>
 
-<label>Nama Lengkap Anak *</label>
-<input name="nama" required>
+      <div id="statusBox">Memeriksa status pendaftaran...</div>
 
-<label>NIK Anak *</label>
-<input name="nik" maxlength="16" minlength="16" inputmode="numeric" required>
+      <div id="isiForm" style="display:none">
 
-<label>Tempat Lahir *</label>
-<input name="tempatLahir" required>
+        <div class="note">
+          <strong>Petunjuk pendaftaran</strong><br>
+          Silakan isi formulir dengan data yang benar. Pastikan nomor WhatsApp orang tua aktif agar pihak sekolah dapat menghubungi apabila diperlukan.
+          Kolom bertanda <span class="required">*</span> wajib diisi.
+        </div>
 
-<label>Tanggal Lahir *</label>
-<input type="date" name="tanggalLahir" required>
+        <form id="formPendaftaran">
 
-<label>Jenis Kelamin *</label>
-<select name="jenisKelamin" required>
-<option value="">Pilih jenis kelamin</option>
-<option>Laki-laki</option>
-<option>Perempuan</option>
-</select>
+          <h3 class="form-section-title">
+            <span> A </span>
+            Identitas Calon Siswa
+          </h3>
 
-<label>Agama *</label>
-<select name="agama" required>
-<option value="">Pilih agama</option>
-<option>Islam</option>
-<option>Kristen</option>
-<option>Katolik</option>
-<option>Hindu</option>
-<option>Buddha</option>
-<option>Konghucu</option>
-<option>Lainnya</option>
-</select>
+          <div class="field-grid">
 
-<label>Alamat Lengkap *</label>
-<textarea name="alamat" required></textarea>
+            <div class="field-full">
+              <label>Nama Lengkap Anak <span class="required">*</span></label>
+              <input name="nama" placeholder="Masukkan nama lengkap anak" required>
+            </div>
 
-<label>Asal TK/PAUD (jika ada)</label>
-<input name="asalTk">
+            <div class="field-full">
+              <label>NIK Anak <span class="required">*</span></label>
+              <input name="nik" maxlength="16" minlength="16" inputmode="numeric" pattern="[0-9]{16}" placeholder="16 digit NIK" required>
+            </div>
 
-<h3>B. Identitas Orang Tua</h3>
+            <div>
+              <label>Tempat Lahir <span class="required">*</span></label>
+              <input name="tempatLahir" placeholder="Tempat lahir" required>
+            </div>
 
-<label>Nama Ayah *</label>
-<input name="namaAyah" required>
+            <div>
+              <label>Tanggal Lahir <span class="required">*</span></label>
+              <input type="date" name="tanggalLahir" required>
+            </div>
 
-<label>Nama Ibu *</label>
-<input name="namaIbu" required>
+            <div>
+              <label>Jenis Kelamin <span class="required">*</span></label>
+              <select name="jenisKelamin" required>
+                <option value="">Pilih jenis kelamin</option>
+                <option>Laki-laki</option>
+                <option>Perempuan</option>
+              </select>
+            </div>
 
-<label>Nomor WhatsApp *</label>
-<input name="whatsapp" type="tel" required>
+            <div>
+              <label>Agama <span class="required">*</span></label>
+              <select name="agama" required>
+                <option value="">Pilih agama</option>
+                <option>Islam</option>
+                <option>Kristen</option>
+                <option>Katolik</option>
+                <option>Hindu</option>
+                <option>Buddha</option>
+                <option>Konghucu</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
 
-<label>Pekerjaan Orang Tua</label>
-<input name="pekerjaan">
+            <div class="field-full">
+              <label>Alamat Lengkap <span class="required">*</span></label>
+              <textarea name="alamat" placeholder="Masukkan alamat lengkap calon siswa" required></textarea>
+            </div>
 
-<label>Alamat Orang Tua (jika berbeda)</label>
-<textarea name="alamatOrangTua"></textarea>
+            <div class="field-full">
+              <label>Asal TK/PAUD (jika ada)</label>
+              <input name="asalTk" placeholder="Nama TK/PAUD sebelumnya">
+            </div>
 
-<h3>C. Pernyataan</h3>
+          </div>
 
-<label class="check">
-<input type="checkbox" id="persetujuan" required>
-<span>Saya menyatakan bahwa data yang diisi benar dan menyetujui penggunaannya untuk keperluan pendaftaran sekolah.</span>
-</label>
+          <h3 class="form-section-title">
+            <span>B</span>
+            Identitas Orang Tua
+          </h3>
 
-<button type="submit" id="tombolKirim" disabled>
-Kirim Pendaftaran
-</button>
+          <div class="field-grid">
 
-<div id="hasil"></div>
+            <div>
+              <label>Nama Ayah <span class="required">*</span></label>
+              <input name="namaAyah" placeholder="Nama lengkap ayah" required>
+            </div>
 
-</form>
-</div>
-</div>
-</div>
+            <div>
+              <label>Nama Ibu <span class="required">*</span></label>
+              <input name="namaIbu" placeholder="Nama lengkap ibu" required>
+            </div>
+
+            <div>
+              <label>Nomor WhatsApp <span class="required">*</span></label>
+              <input name="whatsapp" type="tel" inputmode="tel" placeholder="Contoh: 081234567890" required>
+            </div>
+
+            <div>
+              <label>Pekerjaan Orang Tua</label>
+              <input name="pekerjaan" placeholder="Pekerjaan orang tua">
+            </div>
+
+            <div class="field-full">
+              <label>Alamat Orang Tua (jika berbeda)</label>
+              <textarea name="alamatOrangTua" placeholder="Isi jika alamat orang tua berbeda dengan alamat anak"></textarea>
+            </div>
+
+          </div>
+
+          <h3 class="form-section-title">
+            <span>C</span>
+            Pernyataan
+          </h3>
+
+          <label class="check">
+            <input type="checkbox" id="persetujuan" required>
+            <span>
+              Saya menyatakan bahwa data yang diisi benar dan menyetujui penggunaannya untuk keperluan pendaftaran sekolah.
+            </span>
+          </label>
+
+          <button type="submit" id="tombolKirim" disabled>
+            Kirim Pendaftaran
+          </button>
+
+          <div id="hasil" aria-live="polite"></div>
+
+        </form>
+      </div>
+    </div>
+
+    <aside class="side-column">
+
+      <div class="side-card">
+        <div class="side-icon">✎</div>
+        <h3>Isi Data dengan Benar</h3>
+        <p>
+          Pastikan nama, NIK, tanggal lahir, dan alamat calon siswa sesuai dengan dokumen resmi.
+        </p>
+      </div>
+
+      <div class="side-card">
+        <div class="side-icon">☎</div>
+        <h3>Nomor WhatsApp Aktif</h3>
+        <p>
+          Gunakan nomor WhatsApp orang tua atau wali yang dapat dihubungi oleh pihak sekolah.
+        </p>
+      </div>
+
+      <div class="side-highlight">
+        <h3>Informasi Pendaftaran</h3>
+        <p>
+          Pendaftaran hanya dapat dilakukan ketika layanan SPMB dinyatakan dibuka.
+          Pantau informasi resmi sekolah untuk mengetahui pengumuman selanjutnya.
+        </p>
+      </div>
+
+    </aside>
+
+  </div>
+</section>
+
+</main>
 
 <iframe name="frameKirim" id="frameKirim" style="display:none"></iframe>
 
-<footer>
-SD Negeri 1 Sungai Ambawang<br>
-Penerimaan Murid Baru
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-main">
+
+      <a class="footer-brand" href="index.html">
+        <img src="assets/galeri/logo.png" alt="Logo Tut Wuri Handayani" class="brand-logo">
+        <div>
+          <strong>SD NEGERI 1</strong>
+          <small>SUNGAI AMBAWANG</small>
+        </div>
+      </a>
+
+      <p>Berkarakter · Berprestasi · Berbudaya</p>
+
+      <a href="index.html" class="footer-home">Kembali ke Beranda ↑</a>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> SD Negeri 1 Sungai Ambawang</span>
+      <span>Website Resmi Sekolah</span>
+    </div>
+
+  </div>
 </footer>
 
 <script>
@@ -147,11 +921,30 @@ let statusAktif = false;
 let sedangMengirim = false;
 let waktuTunggu = null;
 
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", function() {
+  const opened = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", opened ? "true" : "false");
+  menuToggle.textContent = opened ? "×" : "☰";
+});
+
+mainNav.querySelectorAll("a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
 function tampilkanStatus(data) {
   if (data && data.status === "ok" && data.pendaftaran === "BUKA") {
     statusAktif = true;
     statusBox.className = "buka";
-    statusBox.textContent = "PENDAFTARAN SEDANG DIBUKA";
+    statusBox.textContent = "✓ PENDAFTARAN SEDANG DIBUKA";
     isiForm.style.display = "block";
 
     if (!sedangMengirim) {
@@ -217,7 +1010,6 @@ form.addEventListener("submit", function(e) {
     return;
   }
 
-  // Kunci tombol agar tidak bisa dikirim berulang kali.
   sedangMengirim = true;
   tombol.disabled = true;
   tombol.textContent = "Mengirim...";
@@ -240,8 +1032,6 @@ form.addEventListener("submit", function(e) {
   kirimForm.submit();
   kirimForm.remove();
 
-  // Jika respons belum diterima setelah 20 detik,
-  // tombol tetap terkunci untuk mencegah pengiriman ganda.
   waktuTunggu = setTimeout(function() {
     if (sedangMengirim) {
       tombol.textContent = "Menunggu Konfirmasi...";
@@ -251,10 +1041,7 @@ form.addEventListener("submit", function(e) {
   }, 20000);
 });
 
-// Menerima jawaban dari Apps Script.
 window.addEventListener("message", function(event) {
-
-  // Pastikan pesan berasal dari iframe pengiriman.
   if (event.source !== frame.contentWindow) {
     return;
   }
