@@ -91,25 +91,17 @@ h1,h2,h3 {
 .brand {
   display:flex;
   align-items:center;
-  gap:11px;
+  gap:12px;
   color:var(--navy);
   flex-shrink:0;
 }
 
-.brand-mark {
-  width:46px;
-  height:46px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:var(--navy);
-  color:white;
-  font-weight:800;
-  font-size:18px;
-}
-
-.brand-mark span {
-  color:var(--gold);
+.brand-logo {
+  width:58px;
+  height:58px;
+  object-fit:contain;
+  display:block;
+  flex-shrink:0;
 }
 
 .brand-text strong,
@@ -516,22 +508,20 @@ h1,h2,h3 {
 .footer-brand {
   display:flex;
   align-items:center;
-  gap:11px;
+  gap:12px;
   color:white;
 }
 
-.footer-brand .brand-mark {
-  background:white;
-  color:var(--navy);
-}
-
-.footer-brand .brand-mark span {
-  color:#b98c43;
+.footer-brand .brand-logo {
+  width:58px;
+  height:58px;
+  object-fit:contain;
 }
 
 .footer-brand strong,
 .footer-brand small {
   display:block;
+  line-height:1.3;
 }
 
 .footer-brand strong {
@@ -542,6 +532,7 @@ h1,h2,h3 {
   font-size:9px;
   letter-spacing:1.2px;
   color:#b9c8d5;
+  margin-top:4px;
 }
 
 .footer-main p {
@@ -678,7 +669,7 @@ h1,h2,h3 {
   <div class="container nav-wrap">
 
     <a class="brand" href="index.html">
-      <div class="brand-mark">SD<span>1</span></div>
+      <img src="assets/galeri/logo.png" alt="Logo Tut Wuri Handayani" class="brand-logo">
       <div class="brand-text">
         <strong>SD NEGERI 1</strong>
         <small>SUNGAI AMBAWANG</small>
@@ -687,26 +678,24 @@ h1,h2,h3 {
 
     <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
 
-   
-<nav class="nav" id="mainNav">
-  <a href="index.html">Beranda</a>
-  <a href="profil.html" class="active">Profil</a>
-  <a href="program.html">Program</a>
-  <a href="berita.html">Berita</a>
-  <a href="galeri.html">Galeri</a>
-  <a href="kontak.html">Kontak</a>
-  <a href="bank-soal.html">Bank Soal</a>
-  <a href="administrasi-kelas.html">Administrasi Kelas</a>
-  <a href="pendaftaran.html">Pendaftaran</a>
-  <a href="pengumuman.html" class="nav-cta">Pengumuman ↗</a>
-</nav>
+    <nav class="nav" id="mainNav">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html" class="active">Profil</a>
+      <a href="program.html">Program</a>
+      <a href="berita.html">Berita</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="bank-soal.html">Bank Soal</a>
+      <a href="administrasi-kelas.html">Administrasi Kelas</a>
+      <a href="pendaftaran.html">Pendaftaran</a>
+      <a href="pengumuman.html" class="nav-cta">Pengumuman ↗</a>
+    </nav>
 
   </div>
 </header>
 
 <main>
 
-  <!-- JUDUL HALAMAN -->
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb">
@@ -722,7 +711,6 @@ h1,h2,h3 {
     </div>
   </section>
 
-  <!-- IDENTITAS SEKOLAH -->
   <section class="section">
     <div class="container identity-grid">
 
@@ -755,7 +743,6 @@ h1,h2,h3 {
     </div>
   </section>
 
-  <!-- VISI MISI -->
   <section class="section section-soft">
     <div class="container">
 
@@ -793,7 +780,6 @@ h1,h2,h3 {
     </div>
   </section>
 
-  <!-- PIMPINAN -->
   <section class="section">
     <div class="container">
 
@@ -842,7 +828,6 @@ h1,h2,h3 {
     </div>
   </section>
 
-  <!-- SAMBUTAN KEPALA SEKOLAH -->
   <section class="section section-soft">
     <div class="container welcome-grid">
 
@@ -900,7 +885,7 @@ h1,h2,h3 {
     <div class="footer-main">
 
       <a class="footer-brand" href="index.html">
-        <div class="brand-mark">SD<span>1</span></div>
+        <img src="assets/galeri/logo.png" alt="Logo Tut Wuri Handayani" class="brand-logo">
         <div>
           <strong>SD NEGERI 1</strong>
           <small>SUNGAI AMBAWANG</small>
