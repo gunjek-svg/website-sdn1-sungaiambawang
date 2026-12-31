@@ -7,178 +7,227 @@
 <meta name="description" content="Administrasi Kelas SD Negeri 1 Sungai Ambawang">
 <meta name="theme-color" content="#123b63">
 <title>Administrasi Kelas | SD Negeri 1 Sungai Ambawang</title>
+
 <link rel="stylesheet" href="css/style.css">
+
+<style>
+.brand-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+</style>
 </head>
+
 <body>
 
 <div class="topbar">
-  <div class="container topbar-inner">
-    <span>Selamat datang di website resmi SD Negeri 1 Sungai Ambawang</span>
-    <span class="topbar-right">Berkarakter · Berprestasi · Berbudaya</span>
-  </div>
+    <div class="container topbar-inner">
+        <span>Selamat datang di website resmi SD Negeri 1 Sungai Ambawang</span>
+        <span class="topbar-right">Berkarakter · Berprestasi · Berbudaya</span>
+    </div>
 </div>
 
 <header class="header">
-  <div class="container nav-wrap">
+    <div class="container nav-wrap">
 
-    <a class="brand" href="index.html">
-      <div class="brand-mark">SD<span>1</span></div>
-      <div class="brand-text">
-        <strong>SD NEGERI 1</strong>
-        <small>SUNGAI AMBAWANG</small>
-      </div>
-    </a>
+        <a class="brand" href="index.html">
+            <img src="assets/galeri/logo.png" alt="Logo Tut Wuri Handayani" class="brand-logo">
+            <div class="brand-text">
+                <strong>SD NEGERI 1</strong>
+                <small>SUNGAI AMBAWANG</small>
+            </div>
+        </a>
 
-    <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+        <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
 
-    <nav class="nav">
-      <a href="index.html">Beranda</a>
-      <a href="profil.html">Profil</a>
-      <a href="program.html">Program</a>
-      <a href="berita.html">Berita</a>
-      <a href="galeri.html">Galeri</a>
-      <a href="kontak.html">Kontak</a>
-      <a href="bank-soal.html">Bank Soal</a>
-      <a class="active" href="administrasi-kelas.html">Administrasi Kelas</a>
-      <a href="pendaftaran.html">Pendaftaran</a>
-      <a class="nav-cta" href="pengumuman.html">Pengumuman ↗</a>
-    </nav>
+        <nav class="nav">
+            <a href="index.html">Beranda</a>
+            <a href="profil.html">Profil</a>
+            <a href="program.html">Program</a>
+            <a href="berita.html">Berita</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="kontak.html">Kontak</a>
+            <a href="bank-soal.html">Bank Soal</a>
+            <a class="active" href="administrasi-kelas.html">Administrasi Kelas</a>
+            <a href="pendaftaran.html">Pendaftaran</a>
+            <a class="nav-cta" href="pengumuman.html">Pengumuman ↗</a>
+        </nav>
 
-  </div>
+    </div>
 </header>
 
 <main>
 
 <section class="page-hero">
-  <div class="container">
-    <div class="breadcrumb">
-      <a href="index.html">Beranda</a> / Administrasi Kelas
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Beranda</a> / Administrasi Kelas
+        </div>
+
+        <h1>Administrasi <em>Kelas</em></h1>
+
+        <p>
+            Pusat akses perangkat perencanaan dan administrasi
+            pembelajaran guru.
+        </p>
+
     </div>
-    <h1>Administrasi <em>Kelas</em></h1>
-    <p>Pusat akses perangkat perencanaan dan administrasi pembelajaran guru.</p>
-  </div>
 </section>
 
 <section class="section">
-  <div class="container">
+    <div class="container">
 
-    <div class="notice">
-      <strong>Administrasi Kelas.</strong>
-      Pilih jenis dokumen yang ingin dibuka. Tautan dokumen dapat dihubungkan ke Google Drive atau berkas sekolah setelah alamat dokumen disiapkan.
+        <div class="notice">
+            <strong>Administrasi Kelas.</strong>
+            Pilih jenis dokumen yang ingin dibuka. Tautan dokumen
+            dapat dihubungkan ke Google Drive atau berkas sekolah
+            setelah alamat dokumen disiapkan.
+        </div>
+
+        <div class="cards" style="margin-top:25px">
+
+            <article class="card">
+                <span class="number">01 / KURIKULUM</span>
+                <h3>Capaian Pembelajaran (CP)</h3>
+                <p class="muted">
+                    Dokumen capaian pembelajaran sebagai acuan
+                    kompetensi yang diharapkan.
+                </p>
+                <a class="btn btn-outline" href="#cp">Lihat bagian CP ↓</a>
+            </article>
+
+            <article class="card">
+                <span class="number">02 / TUJUAN</span>
+                <h3>Tujuan Pembelajaran (TP)</h3>
+                <p class="muted">
+                    Ruang dokumen tujuan pembelajaran yang diturunkan dari CP.
+                </p>
+                <a class="btn btn-outline" href="#tp">Lihat bagian TP ↓</a>
+            </article>
+
+            <article class="card">
+                <span class="number">03 / ALUR</span>
+                <h3>Alur Tujuan Pembelajaran (ATP)</h3>
+                <p class="muted">
+                    Ruang alur tujuan pembelajaran untuk pengorganisasian pembelajaran.
+                </p>
+                <a class="btn btn-outline" href="#atp">Lihat bagian ATP ↓</a>
+            </article>
+
+            <article class="card">
+                <span class="number">04 / PERANGKAT</span>
+                <h3>Modul Ajar</h3>
+                <p class="muted">
+                    Ruang penyimpanan dan akses modul ajar setiap mata pelajaran/kelas.
+                </p>
+                <a class="btn btn-outline" href="#modul-ajar">Lihat bagian Modul Ajar ↓</a>
+            </article>
+
+            <article class="card">
+                <span class="number">05 / RENCANA</span>
+                <h3>RPM</h3>
+                <p class="muted">
+                    Ruang dokumen RPM sesuai format yang digunakan sekolah.
+                </p>
+                <a class="btn btn-outline" href="#rpm">Lihat bagian RPM ↓</a>
+            </article>
+
+            <article class="card">
+                <span class="number">06 / TAHUNAN</span>
+                <h3>Prota &amp; Promes</h3>
+                <p class="muted">
+                    Ruang program tahunan dan program semester pembelajaran.
+                </p>
+                <a class="btn btn-outline" href="#prota-promes">Lihat bagian Prota &amp; Promes ↓</a>
+            </article>
+
+        </div>
+
+        <div style="margin-top:38px">
+
+            <h2>Daftar Dokumen</h2>
+
+            <p class="muted">
+                Setiap bagian berikut disiapkan sebagai titik penghubung
+                ke dokumen sekolah.
+            </p>
+
+            <div class="cards">
+
+                <article class="card" id="cp">
+                    <h3>CP — Capaian Pembelajaran</h3>
+                    <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
+                </article>
+
+                <article class="card" id="tp">
+                    <h3>TP — Tujuan Pembelajaran</h3>
+                    <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
+                </article>
+
+                <article class="card" id="atp">
+                    <h3>ATP — Alur Tujuan Pembelajaran</h3>
+                    <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
+                </article>
+
+                <article class="card" id="modul-ajar">
+                    <h3>Modul Ajar</h3>
+                    <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
+                </article>
+
+                <article class="card" id="rpm">
+                    <h3>RPM</h3>
+                    <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
+                </article>
+
+                <article class="card" id="prota-promes">
+                    <h3>Prota &amp; Promes</h3>
+                    <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
+                </article>
+
+            </div>
+        </div>
+
     </div>
-
-    <div class="cards" style="margin-top:25px">
-
-      <article class="card">
-        <span class="number">01 / KURIKULUM</span>
-        <h3>Capaian Pembelajaran (CP)</h3>
-        <p class="muted">Dokumen capaian pembelajaran sebagai acuan kompetensi yang diharapkan.</p>
-        <a class="btn btn-outline" href="#cp">Lihat bagian CP ↓</a>
-      </article>
-
-      <article class="card">
-        <span class="number">02 / TUJUAN</span>
-        <h3>Tujuan Pembelajaran (TP)</h3>
-        <p class="muted">Ruang dokumen tujuan pembelajaran yang diturunkan dari CP.</p>
-        <a class="btn btn-outline" href="#tp">Lihat bagian TP ↓</a>
-      </article>
-
-      <article class="card">
-        <span class="number">03 / ALUR</span>
-        <h3>Alur Tujuan Pembelajaran (ATP)</h3>
-        <p class="muted">Ruang alur tujuan pembelajaran untuk pengorganisasian pembelajaran.</p>
-        <a class="btn btn-outline" href="#atp">Lihat bagian ATP ↓</a>
-      </article>
-
-      <article class="card">
-        <span class="number">04 / PERANGKAT</span>
-        <h3>Modul Ajar</h3>
-        <p class="muted">Ruang penyimpanan dan akses modul ajar setiap mata pelajaran/kelas.</p>
-        <a class="btn btn-outline" href="#modul-ajar">Lihat bagian Modul Ajar ↓</a>
-      </article>
-
-      <article class="card">
-        <span class="number">05 / RENCANA</span>
-        <h3>RPM</h3>
-        <p class="muted">Ruang dokumen RPM sesuai format yang digunakan sekolah.</p>
-        <a class="btn btn-outline" href="#rpm">Lihat bagian RPM ↓</a>
-      </article>
-
-      <article class="card">
-        <span class="number">06 / TAHUNAN</span>
-        <h3>Prota &amp; Promes</h3>
-        <p class="muted">Ruang program tahunan dan program semester pembelajaran.</p>
-        <a class="btn btn-outline" href="#prota-promes">Lihat bagian Prota &amp; Promes ↓</a>
-      </article>
-
-    </div>
-
-    <div style="margin-top:38px">
-      <h2>Daftar Dokumen</h2>
-      <p class="muted">Setiap bagian berikut disiapkan sebagai titik penghubung ke dokumen sekolah.</p>
-
-      <div class="cards">
-
-        <article class="card" id="cp">
-          <h3>CP — Capaian Pembelajaran</h3>
-          <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
-        </article>
-
-        <article class="card" id="tp">
-          <h3>TP — Tujuan Pembelajaran</h3>
-          <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
-        </article>
-
-        <article class="card" id="atp">
-          <h3>ATP — Alur Tujuan Pembelajaran</h3>
-          <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
-        </article>
-
-        <article class="card" id="modul-ajar">
-          <h3>Modul Ajar</h3>
-          <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
-        </article>
-
-        <article class="card" id="rpm">
-          <h3>RPM</h3>
-          <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
-        </article>
-
-        <article class="card" id="prota-promes">
-          <h3>Prota &amp; Promes</h3>
-          <p class="muted">Belum ada tautan dokumen yang disertakan.</p>
-        </article>
-
-      </div>
-    </div>
-
-  </div>
 </section>
 
 </main>
 
 <footer class="footer">
-  <div class="container footer-main">
 
-    <a class="brand brand-footer" href="index.html">
-      <div class="brand-mark">SD<span>1</span></div>
-      <div class="brand-text">
-        <strong>SD NEGERI 1</strong>
-        <small>SUNGAI AMBAWANG</small>
-      </div>
-    </a>
+    <div class="container footer-main">
 
-    <p>Berkarakter · Berprestasi · Berbudaya</p>
-    <a href="index.html">Kembali ke Beranda ↑</a>
+        <a class="brand brand-footer" href="index.html">
+            <img src="assets/galeri/logo.png" alt="Logo Tut Wuri Handayani" class="brand-logo">
+            <div class="brand-text">
+                <strong>SD NEGERI 1</strong>
+                <small>SUNGAI AMBAWANG</small>
+            </div>
+        </a>
 
-  </div>
+        <p>Berkarakter · Berprestasi · Berbudaya</p>
 
-  <div class="container footer-bottom">
-    <span>© <span data-year></span> SD Negeri 1 Sungai Ambawang</span>
-    <span>Website resmi sekolah</span>
-  </div>
+        <a href="index.html">Kembali ke Beranda ↑</a>
+
+    </div>
+
+    <div class="container footer-bottom">
+        <span>© <span data-year></span> SD Negeri 1 Sungai Ambawang</span>
+        <span>Website resmi sekolah</span>
+    </div>
+
 </footer>
 
 <script src="js/script.js"></script>
+
 </body>
 </html>
