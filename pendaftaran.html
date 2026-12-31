@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pendaftaran murid baru SD Negeri 1 Sungai Ambawang">
 <title>Pendaftaran Siswa Baru | SDN 1 Sungai Ambawang</title>
 <style>
 *{box-sizing:border-box}
@@ -18,10 +19,15 @@ label{display:block;font-weight:bold;font-size:14px;margin:14px 0 7px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
 textarea{min-height:85px;resize:vertical}
 button{width:100%;padding:14px;background:#123b63;color:white;border:0;border-radius:7px;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}
-button:disabled{opacity:.6}
+button:disabled{opacity:.5;cursor:not-allowed}
 .note{background:#eef5fb;padding:13px;border-radius:7px;font-size:13px;line-height:1.5}
-#hasil{text-align:center;margin-top:15px;font-weight:bold}
+#hasil{text-align:center;margin-top:15px;font-weight:bold;line-height:1.6}
 footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+#statusBox{padding:16px;border-radius:8px;text-align:center;margin-bottom:18px;font-weight:bold}
+.buka{background:#e7f7ed;color:#176b38}
+.tutup{background:#fff0f0;color:#a12626}
+.check{display:flex;align-items:flex-start;gap:9px;font-weight:normal;line-height:1.5}
+.check input{width:auto;margin-top:3px}
 </style>
 </head>
 <body>
@@ -33,6 +39,10 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
 
 <div class="container">
 <div class="card">
+
+<div id="statusBox">Memeriksa status pendaftaran...</div>
+
+<div id="isiForm" style="display:none">
 
 <div class="note">
 Silakan isi formulir dengan data yang benar. Pastikan nomor WhatsApp orang tua aktif.
@@ -98,17 +108,20 @@ Silakan isi formulir dengan data yang benar. Pastikan nomor WhatsApp orang tua a
 
 <h3>C. Pernyataan</h3>
 
-<label style="font-weight:normal">
-<input type="checkbox" id="persetujuan" required style="width:auto">
-Saya menyatakan bahwa data yang diisi benar dan menyetujui penggunaannya untuk keperluan pendaftaran sekolah.
+<label class="check">
+<input type="checkbox" id="persetujuan" required>
+<span>Saya menyatakan bahwa data yang diisi benar dan menyetujui penggunaannya untuk keperluan pendaftaran sekolah.</span>
 </label>
 
-<button type="submit" id="tombolKirim">Kirim Pendaftaran</button>
+<button type="submit" id="tombolKirim" disabled>Kirim Pendaftaran</button>
 <div id="hasil"></div>
 
 </form>
 </div>
 </div>
+</div>
+
+<iframe name="frameKirim" id="frameKirim" style="display:none"></iframe>
 
 <footer>
 SD Negeri 1 Sungai Ambawang<br>
@@ -118,15 +131,51 @@ Penerimaan Murid Baru
 <script>
 const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzRY-VsTchp7ar5RjtFtH8GJZIWU1SKdcBlRwvxr-OuTvSrBHvAJrYKQq5pciMYjseA/exec";
 
+const statusBox = document.getElementById("statusBox");
+const isiForm = document.getElementById("isiForm");
 const form = document.getElementById("formPendaftaran");
 const tombol = document.getElementById("tombolKirim");
 const hasil = document.getElementById("hasil");
 
-form.addEventListener("submit", async function(e){
+let statusAktif = false;
+
+function tampilkanStatus(data) {
+  if (data && data.status === "ok" && data.pendaftaran === "BUKA") {
+    statusAktif = true;
+    statusBox.className = "buka";
+    statusBox.textContent = "PENDAFTARAN SEDANG DIBUKA";
+    isiForm.style.display = "block";
+    tombol.disabled = false;
+  } else {
+    statusAktif = false;
+    statusBox.className = "tutup";
+    statusBox.textContent = "MOHON MAAF, PENDAFTARAN SEDANG DITUTUP.";
+    isiForm.style.display = "none";
+  }
+}
+
+window.spmbStatusCallback = function(data) {
+  tampilkanStatus(data);
+};
+
+function periksaStatus() {
+  const script = document.createElement("script");
+  script.src = URL_APPS_SCRIPT + "?callback=spmbStatusCallback&t=" + Date.now();
+  script.onerror = function() {
+    statusBox.className = "tutup";
+    statusBox.textContent = "Status belum dapat diperiksa. Silakan muat ulang halaman.";
+    isiForm.style.display = "none";
+  };
+  document.body.appendChild(script);
+}
+
+periksaStatus();
+
+form.addEventListener("submit", function(e) {
   e.preventDefault();
 
-  if (!document.getElementById("persetujuan").checked) {
-    alert("Mohon centang persetujuan terlebih dahulu.");
+  if (!statusAktif) {
+    alert("Pendaftaran sedang ditutup.");
     return;
   }
 
@@ -137,32 +186,51 @@ form.addEventListener("submit", async function(e){
     return;
   }
 
+  if (!document.getElementById("persetujuan").checked) {
+    alert("Mohon centang pernyataan persetujuan.");
+    return;
+  }
+
   tombol.disabled = true;
   tombol.textContent = "Mengirim...";
-  hasil.textContent = "Sedang mengirim pendaftaran...";
+  hasil.textContent = "Sedang menyimpan pendaftaran...";
 
-  try {
-    const response = await fetch(URL_APPS_SCRIPT, {
-      method: "POST",
-      headers: {"Content-Type": "text/plain;charset=utf-8"},
-      body: JSON.stringify(data)
-    });
+  const frame = document.getElementById("frameKirim");
+  const kirimForm = document.createElement("form");
+  kirimForm.method = "POST";
+  kirimForm.action = URL_APPS_SCRIPT;
+  kirimForm.target = "frameKirim";
 
-    const jawaban = await response.json();
+  const payload = document.createElement("input");
+  payload.type = "hidden";
+  payload.name = "payload";
+  payload.value = JSON.stringify(data);
 
-    if (!jawaban.sukses) {
-      throw new Error(jawaban.pesan || "Pendaftaran gagal.");
-    }
+  kirimForm.appendChild(payload);
+  document.body.appendChild(kirimForm);
+  kirimForm.submit();
+  kirimForm.remove();
+});
 
-    hasil.textContent = "Pendaftaran berhasil! Nomor: " + jawaban.nomor;
+window.addEventListener("message", function(event) {
+  if (!event.origin.includes("googleusercontent.com") &&
+      !event.origin.includes("script.google.com")) return;
+
+  if (!event.data || event.data.type !== "spmb-result") return;
+
+  const data = event.data.data;
+
+  if (data.sukses) {
+    hasil.textContent = "PENDAFTARAN BERHASIL! Nomor pendaftaran: " + data.nomor;
     form.reset();
-
-  } catch (error) {
-    hasil.textContent = "Belum berhasil mengirim. Silakan coba kembali.";
+  } else {
+    hasil.textContent = data.pesan || "Pendaftaran gagal.";
   }
 
   tombol.disabled = false;
   tombol.textContent = "Kirim Pendaftaran";
+
+  periksaStatus();
 });
 </script>
 
