@@ -1,10 +1,174 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Program pendidikan SD Negeri 1 Sungai Ambawang"><meta name="theme-color" content="#123b63"><title>Program Sekolah | SD Negeri 1 Sungai Ambawang</title>
-<link rel="stylesheet" href="css/style.css"></head><body>
-<div class="topbar"><div class="container topbar-inner"><span>Selamat datang di website resmi SD Negeri 1 Sungai Ambawang</span><span class="topbar-right">Berkarakter · Berprestasi · Berbudaya</span></div></div>
-<header class="header"><div class="container nav-wrap"><a class="brand" href="index.html"><div class="brand-mark">SD<span>1</span></div><div class="brand-text"><strong>SD NEGERI 1</strong><small>SUNGAI AMBAWANG</small></div></a><button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button><nav class="nav"><a class=" " href="index.html">Beranda</a><a class=" " href="profil.html">Profil</a><a class="active " href="program.html">Program</a><a class=" " href="berita.html">Berita</a><a class=" " href="galeri.html">Galeri</a><a class=" " href="kontak.html">Kontak</a><a class=" nav-cta" href="pengumuman.html">Pengumuman ↗</a></nav></div></header>
 
-<main><section class="page-hero"><div class="container"><div class="breadcrumb"><a href="index.html">Beranda</a> / Program</div><h1>Program <em>Sekolah</em></h1><p>Ruang bagi peserta didik untuk belajar, berkarya, berkolaborasi, dan mengembangkan potensi.</p></div></section><section class="section"><div class="container"><div class="cards"><article class="card"><span class="number">01 / PEMBELAJARAN</span><h3>Pembelajaran Aktif</h3><p>Pengalaman belajar yang mendorong rasa ingin tahu, kreativitas, dan pemahaman peserta didik.</p></article><article class="card"><span class="number">02 / KARAKTER</span><h3>Penguatan Karakter</h3><p>Membiasakan sikap disiplin, tanggung jawab, gotong royong, dan saling menghargai.</p></article><article class="card"><span class="number">03 / KREATIVITAS</span><h3>Bakat & Prestasi</h3><p>Memberi kesempatan kepada peserta didik untuk mengeksplorasi minat dan bakat.</p></article><article class="card"><span class="number">04 / LINGKUNGAN</span><h3>Peduli Lingkungan</h3><p>Membangun kebiasaan menjaga kebersihan, kerapian, dan kenyamanan lingkungan sekolah.</p></article><article class="card"><span class="number">05 / KOLABORASI</span><h3>Kemitraan Sekolah</h3><p>Memperkuat komunikasi dan kerja sama antara sekolah, orang tua, komite, dan masyarakat.</p></article><article class="card"><span class="number">06 / LITERASI</span><h3>Budaya Literasi</h3><p>Mendorong kebiasaan membaca, menulis, dan mengembangkan kemampuan berpikir.</p></article></div><p class="muted" style="margin-top:25px">Catatan: uraian program pada halaman ini merupakan gambaran umum dan dapat disesuaikan dengan program resmi sekolah.</p></div></section></main>
-<footer class="footer"><div class="container footer-main"><a class="brand brand-footer" href="index.html"><div class="brand-mark">SD<span>1</span></div><div class="brand-text"><strong>SD NEGERI 1</strong><small>SUNGAI AMBAWANG</small></div></a><p>Berkarakter · Berprestasi · Berbudaya</p><a href="index.html">Kembali ke Beranda ↑</a></div><div class="container footer-bottom"><span>© <span data-year></span> SD Negeri 1 Sungai Ambawang</span><span>Website resmi sekolah</span></div></footer>
-<script src="js/script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Program pendidikan SD Negeri 1 Sungai Ambawang">
+<meta name="theme-color" content="#123b63">
+<title>Program Sekolah | SD Negeri 1 Sungai Ambawang</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.brand-logo {
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  background:#fff;
+  padding:3px;
+  border-radius:6px;
+  flex-shrink:0;
+  display:block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>Selamat datang di website resmi SD Negeri 1 Sungai Ambawang</span>
+    <span class="topbar-right">Berkarakter · Berprestasi · Berbudaya</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container nav-wrap">
+
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/galeri/logo.png" alt="Logo Tut Wuri Handayani">
+      <div class="brand-text">
+        <strong>SD NEGERI 1</strong>
+        <small>SUNGAI AMBAWANG</small>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+
+    <nav class="nav" id="mainNav">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="program.html" class="active">Program</a>
+      <a href="berita.html">Berita</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="bank-soal.html">Bank Soal</a>
+      <a href="administrasi-kelas.html">Administrasi Kelas</a>
+      <a href="pendaftaran.html">Pendaftaran</a>
+      <a href="pengumuman.html" class="nav-cta">Pengumuman ↗</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a> / Program
+    </div>
+    <h1>Program <em>Sekolah</em></h1>
+    <p>Ruang bagi peserta didik untuk belajar, berkarya, berkolaborasi, dan mengembangkan potensi.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="cards">
+
+      <article class="card">
+        <span class="number">01 / PEMBELAJARAN</span>
+        <h3>Pembelajaran Aktif</h3>
+        <p>Pengalaman belajar yang mendorong rasa ingin tahu, kreativitas, dan pemahaman peserta didik.</p>
+      </article>
+
+      <article class="card">
+        <span class="number">02 / KARAKTER</span>
+        <h3>Penguatan Karakter</h3>
+        <p>Membiasakan sikap disiplin, tanggung jawab, gotong royong, dan saling menghargai.</p>
+      </article>
+
+      <article class="card">
+        <span class="number">03 / KREATIVITAS</span>
+        <h3>Bakat & Prestasi</h3>
+        <p>Memberi kesempatan kepada peserta didik untuk mengeksplorasi minat dan bakat.</p>
+      </article>
+
+      <article class="card">
+        <span class="number">04 / LINGKUNGAN</span>
+        <h3>Peduli Lingkungan</h3>
+        <p>Membangun kebiasaan menjaga kebersihan, kerapian, dan kenyamanan lingkungan sekolah.</p>
+      </article>
+
+      <article class="card">
+        <span class="number">05 / KOLABORASI</span>
+        <h3>Kemitraan Sekolah</h3>
+        <p>Memperkuat komunikasi dan kerja sama antara sekolah, orang tua, komite, dan masyarakat.</p>
+      </article>
+
+      <article class="card">
+        <span class="number">06 / LITERASI</span>
+        <h3>Budaya Literasi</h3>
+        <p>Mendorong kebiasaan membaca, menulis, dan mengembangkan kemampuan berpikir.</p>
+      </article>
+
+    </div>
+
+    <p class="muted" style="margin-top:25px">
+      Catatan: uraian program pada halaman ini merupakan gambaran umum dan dapat disesuaikan dengan program resmi sekolah.
+    </p>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-main">
+
+    <a class="brand brand-footer" href="index.html">
+      <img class="brand-logo" src="assets/galeri/logo.png" alt="Logo Tut Wuri Handayani">
+      <div class="brand-text">
+        <strong>SD NEGERI 1</strong>
+        <small>SUNGAI AMBAWANG</small>
+      </div>
+    </a>
+
+    <p>Berkarakter · Berprestasi · Berbudaya</p>
+    <a href="index.html">Kembali ke Beranda ↑</a>
+
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> SD Negeri 1 Sungai Ambawang</span>
+    <span>Website resmi sekolah</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', function() {
+    const opened = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    menuToggle.textContent = opened ? '×' : '☰';
+  });
+
+  mainNav.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    });
+  });
+}
+</script>
+
+</body>
+</html>
