@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pendaftaran Siswa Baru | SDN 1 Sungai Ambawang</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#243447}
+header{background:#123b63;color:white;padding:25px 16px;text-align:center}
+header h2{margin:0 0 8px}
+header p{margin:0;font-size:14px}
+.container{max-width:720px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:24px;border-radius:12px;box-shadow:0 4px 18px #00000010}
+h3{color:#123b63;margin:22px 0 15px;border-bottom:1px solid #ddd;padding-bottom:9px}
+label{display:block;font-weight:bold;font-size:14px;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+textarea{min-height:85px;resize:vertical}
+button{width:100%;padding:14px;background:#123b63;color:white;border:0;border-radius:7px;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}
+button:disabled{opacity:.6}
+.note{background:#eef5fb;padding:13px;border-radius:7px;font-size:13px;line-height:1.5}
+#hasil{text-align:center;margin-top:15px;font-weight:bold}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>SPMB SD NEGERI 1 SUNGAI AMBAWANG</h2>
+<p>Formulir Penerimaan Murid Baru</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<div class="note">
+Silakan isi formulir dengan data yang benar. Pastikan nomor WhatsApp orang tua aktif.
+</div>
+
+<form id="formPendaftaran">
+
+<h3>A. Identitas Calon Siswa</h3>
+
+<label>Nama Lengkap Anak *</label>
+<input name="nama" required>
+
+<label>NIK Anak *</label>
+<input name="nik" maxlength="16" minlength="16" inputmode="numeric" required>
+
+<label>Tempat Lahir *</label>
+<input name="tempatLahir" required>
+
+<label>Tanggal Lahir *</label>
+<input type="date" name="tanggalLahir" required>
+
+<label>Jenis Kelamin *</label>
+<select name="jenisKelamin" required>
+<option value="">Pilih jenis kelamin</option>
+<option>Laki-laki</option>
+<option>Perempuan</option>
+</select>
+
+<label>Agama *</label>
+<select name="agama" required>
+<option value="">Pilih agama</option>
+<option>Islam</option>
+<option>Kristen</option>
+<option>Katolik</option>
+<option>Hindu</option>
+<option>Buddha</option>
+<option>Konghucu</option>
+<option>Lainnya</option>
+</select>
+
+<label>Alamat Lengkap *</label>
+<textarea name="alamat" required></textarea>
+
+<label>Asal TK/PAUD (jika ada)</label>
+<input name="asalTk">
+
+<h3>B. Identitas Orang Tua</h3>
+
+<label>Nama Ayah *</label>
+<input name="namaAyah" required>
+
+<label>Nama Ibu *</label>
+<input name="namaIbu" required>
+
+<label>Nomor WhatsApp *</label>
+<input name="whatsapp" type="tel" required>
+
+<label>Pekerjaan Orang Tua</label>
+<input name="pekerjaan">
+
+<label>Alamat Orang Tua (jika berbeda)</label>
+<textarea name="alamatOrangTua"></textarea>
+
+<h3>C. Pernyataan</h3>
+
+<label style="font-weight:normal">
+<input type="checkbox" id="persetujuan" required style="width:auto">
+Saya menyatakan bahwa data yang diisi benar dan menyetujui penggunaannya untuk keperluan pendaftaran sekolah.
+</label>
+
+<button type="submit" id="tombolKirim">Kirim Pendaftaran</button>
+<div id="hasil"></div>
+
+</form>
+</div>
+</div>
+
+<footer>
+SD Negeri 1 Sungai Ambawang<br>
+Penerimaan Murid Baru
+</footer>
+
+<script>
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzRY-VsTchp7ar5RjtFtH8GJZIWU1SKdcBlRwvxr-OuTvSrBHvAJrYKQq5pciMYjseA/exec";
+
+const form = document.getElementById("formPendaftaran");
+const tombol = document.getElementById("tombolKirim");
+const hasil = document.getElementById("hasil");
+
+form.addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  if (!document.getElementById("persetujuan").checked) {
+    alert("Mohon centang persetujuan terlebih dahulu.");
+    return;
+  }
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  if (!/^\d{16}$/.test(data.nik)) {
+    alert("NIK harus terdiri dari 16 angka.");
+    return;
+  }
+
+  tombol.disabled = true;
+  tombol.textContent = "Mengirim...";
+  hasil.textContent = "Sedang mengirim pendaftaran...";
+
+  try {
+    const response = await fetch(URL_APPS_SCRIPT, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(data)
+    });
+
+    const jawaban = await response.json();
+
+    if (!jawaban.sukses) {
+      throw new Error(jawaban.pesan || "Pendaftaran gagal.");
+    }
+
+    hasil.textContent = "Pendaftaran berhasil! Nomor: " + jawaban.nomor;
+    form.reset();
+
+  } catch (error) {
+    hasil.textContent = "Belum berhasil mengirim. Silakan coba kembali.";
+  }
+
+  tombol.disabled = false;
+  tombol.textContent = "Kirim Pendaftaran";
+});
+</script>
+
+</body>
+</html>
