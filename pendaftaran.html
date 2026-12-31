@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Pendaftaran murid baru SD Negeri 1 Sungai Ambawang">
 <title>Pendaftaran Siswa Baru | SDN 1 Sungai Ambawang</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#243447}
@@ -30,6 +31,7 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
 .check input{width:auto;margin-top:3px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -113,7 +115,10 @@ Silakan isi formulir dengan data yang benar. Pastikan nomor WhatsApp orang tua a
 <span>Saya menyatakan bahwa data yang diisi benar dan menyetujui penggunaannya untuk keperluan pendaftaran sekolah.</span>
 </label>
 
-<button type="submit" id="tombolKirim" disabled>Kirim Pendaftaran</button>
+<button type="submit" id="tombolKirim" disabled>
+Kirim Pendaftaran
+</button>
+
 <div id="hasil"></div>
 
 </form>
@@ -136,8 +141,11 @@ const isiForm = document.getElementById("isiForm");
 const form = document.getElementById("formPendaftaran");
 const tombol = document.getElementById("tombolKirim");
 const hasil = document.getElementById("hasil");
+const frame = document.getElementById("frameKirim");
 
 let statusAktif = false;
+let sedangMengirim = false;
+let waktuTunggu = null;
 
 function tampilkanStatus(data) {
   if (data && data.status === "ok" && data.pendaftaran === "BUKA") {
@@ -145,7 +153,10 @@ function tampilkanStatus(data) {
     statusBox.className = "buka";
     statusBox.textContent = "PENDAFTARAN SEDANG DIBUKA";
     isiForm.style.display = "block";
-    tombol.disabled = false;
+
+    if (!sedangMengirim) {
+      tombol.disabled = false;
+    }
   } else {
     statusAktif = false;
     statusBox.className = "tutup";
@@ -160,12 +171,17 @@ window.spmbStatusCallback = function(data) {
 
 function periksaStatus() {
   const script = document.createElement("script");
-  script.src = URL_APPS_SCRIPT + "?callback=spmbStatusCallback&t=" + Date.now();
+
+  script.src = URL_APPS_SCRIPT +
+    "?callback=spmbStatusCallback&t=" + Date.now();
+
   script.onerror = function() {
     statusBox.className = "tutup";
-    statusBox.textContent = "Status belum dapat diperiksa. Silakan muat ulang halaman.";
+    statusBox.textContent =
+      "Status belum dapat diperiksa. Silakan muat ulang halaman.";
     isiForm.style.display = "none";
   };
+
   document.body.appendChild(script);
 }
 
@@ -174,12 +190,22 @@ periksaStatus();
 form.addEventListener("submit", function(e) {
   e.preventDefault();
 
+  if (sedangMengirim) {
+    return;
+  }
+
   if (!statusAktif) {
     alert("Pendaftaran sedang ditutup.");
     return;
   }
 
-  const data = Object.fromEntries(new FormData(form).entries());
+  if (!form.reportValidity()) {
+    return;
+  }
+
+  const data = Object.fromEntries(
+    new FormData(form).entries()
+  );
 
   if (!/^\d{16}$/.test(data.nik)) {
     alert("NIK harus terdiri dari 16 angka.");
@@ -191,11 +217,13 @@ form.addEventListener("submit", function(e) {
     return;
   }
 
+  // Kunci tombol agar tidak bisa dikirim berulang kali.
+  sedangMengirim = true;
   tombol.disabled = true;
   tombol.textContent = "Mengirim...";
-  hasil.textContent = "Sedang menyimpan pendaftaran...";
+  hasil.textContent =
+    "Sedang menyimpan pendaftaran. Mohon jangan menutup halaman.";
 
-  const frame = document.getElementById("frameKirim");
   const kirimForm = document.createElement("form");
   kirimForm.method = "POST";
   kirimForm.action = URL_APPS_SCRIPT;
@@ -208,27 +236,57 @@ form.addEventListener("submit", function(e) {
 
   kirimForm.appendChild(payload);
   document.body.appendChild(kirimForm);
+
   kirimForm.submit();
   kirimForm.remove();
+
+  // Jika respons belum diterima setelah 20 detik,
+  // tombol tetap terkunci untuk mencegah pengiriman ganda.
+  waktuTunggu = setTimeout(function() {
+    if (sedangMengirim) {
+      tombol.textContent = "Menunggu Konfirmasi...";
+      hasil.textContent =
+        "Pengiriman sedang menunggu konfirmasi. Jangan mengirim ulang. Silakan hubungi pihak sekolah untuk memastikan pendaftaran.";
+    }
+  }, 20000);
 });
 
+// Menerima jawaban dari Apps Script.
 window.addEventListener("message", function(event) {
-  if (!event.origin.includes("googleusercontent.com") &&
-      !event.origin.includes("script.google.com")) return;
 
-  if (!event.data || event.data.type !== "spmb-result") return;
+  // Pastikan pesan berasal dari iframe pengiriman.
+  if (event.source !== frame.contentWindow) {
+    return;
+  }
+
+  if (!event.data || event.data.type !== "spmb-result") {
+    return;
+  }
+
+  if (!sedangMengirim) {
+    return;
+  }
 
   const data = event.data.data;
 
-  if (data.sukses) {
-    hasil.textContent = "PENDAFTARAN BERHASIL! Nomor pendaftaran: " + data.nomor;
-    form.reset();
-  } else {
-    hasil.textContent = data.pesan || "Pendaftaran gagal.";
-  }
+  clearTimeout(waktuTunggu);
 
-  tombol.disabled = false;
-  tombol.textContent = "Kirim Pendaftaran";
+  if (data.sukses) {
+    hasil.textContent =
+      "PENDAFTARAN BERHASIL! Nomor pendaftaran: " + data.nomor;
+
+    form.reset();
+    tombol.textContent = "Pendaftaran Terkirim";
+    tombol.disabled = true;
+
+  } else {
+    hasil.textContent =
+      data.pesan || "Pendaftaran gagal. Silakan hubungi pihak sekolah.";
+
+    sedangMengirim = false;
+    tombol.disabled = false;
+    tombol.textContent = "Kirim Pendaftaran";
+  }
 
   periksaStatus();
 });
