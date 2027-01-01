@@ -1,0 +1,125 @@
+media:
+  - name: foto_galeri
+    label: Foto Galeri
+    input: assets/galeri
+    output: /assets/galeri
+    categories: [image]
+    maxsize: 5MB
+  - name: buku
+    label: File Buku
+    input: assets/buku
+    output: /assets/buku
+    categories: [document]
+    extensions: [pdf]
+    maxsize: 20MB
+  - name: dokumen
+    label: File Unduhan
+    input: assets/unduhan
+    output: /assets/unduhan
+    categories: [document]
+    extensions: [pdf, doc, docx, xls, xlsx]
+    maxsize: 20MB
+
+content:
+  - name: galeri
+    label: Galeri Foto
+    type: file
+    path: data/galeri.json
+    format: json
+    list: true
+    fields:
+      - name: judul
+        label: Judul Foto
+        type: string
+        required: true
+      - name: foto
+        label: Foto
+        type: image
+        options:
+          media: foto_galeri
+      - name: deskripsi
+        label: Keterangan
+        type: text
+
+  - name: berita
+    label: Berita Sekolah
+    type: file
+    path: data/berita.json
+    format: json
+    list: true
+    fields:
+      - name: judul
+        label: Judul Berita
+        type: string
+        required: true
+      - name: tanggal
+        label: Tanggal
+        type: date
+      - name: foto
+        label: Foto Berita
+        type: image
+        options:
+          media: foto_galeri
+      - name: ringkasan
+        label: Ringkasan
+        type: text
+      - name: isi
+        label: Isi Berita
+        type: rich-text
+
+  - name: perpustakaan
+    label: Perpustakaan Digital
+    type: file
+    path: data/perpustakaan.json
+    format: json
+    list: true
+    fields:
+      - name: judul
+        label: Judul Buku
+        type: string
+        required: true
+      - name: penulis
+        label: Penulis
+        type: string
+      - name: kategori
+        label: Kategori
+        type: select
+        options:
+          values: [Cerita Anak, Pelajaran, Sains, Pengetahuan Umum, Cerita Rakyat, Agama]
+      - name: sampul
+        label: Sampul Buku
+        type: image
+        options:
+          media: foto_galeri
+      - name: file_buku
+        label: File PDF Buku
+        type: file
+        options:
+          media: buku
+          extensions: [pdf]
+      - name: tautan
+        label: Tautan Baca Eksternal
+        type: string
+
+  - name: unduhan
+    label: Pusat Unduhan
+    type: file
+    path: data/unduhan.json
+    format: json
+    list: true
+    fields:
+      - name: judul
+        label: Nama Dokumen
+        type: string
+        required: true
+      - name: kategori
+        label: Kategori
+        type: string
+      - name: keterangan
+        label: Keterangan
+        type: text
+      - name: file
+        label: File Dokumen
+        type: file
+        options:
+          media: dokumen
