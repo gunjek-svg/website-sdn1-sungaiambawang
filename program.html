@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Program pendidikan SD Negeri 1 Sungai Ambawang">
 <meta name="theme-color" content="#123b63">
+
 <title>Program Sekolah | SD Negeri 1 Sungai Ambawang</title>
+
 <link rel="stylesheet" href="css/style.css">
 
 <style>
@@ -22,6 +24,13 @@
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+.menu-toggle {
+    position: relative;
+    z-index: 1001;
+    cursor: pointer;
+    touch-action: manipulation;
 }
 </style>
 </head>
@@ -39,16 +48,27 @@
   <div class="container nav-wrap">
 
     <a class="brand" href="index.html">
-      <img src="assets/galeri/logo.png" alt="Logo Tut Wuri Handayani" class="brand-logo">
+      <img src="assets/galeri/logo.png"
+           alt="Logo Tut Wuri Handayani"
+           class="brand-logo">
+
       <div class="brand-text">
         <strong>SD NEGERI 1</strong>
         <small>SUNGAI AMBAWANG</small>
       </div>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Buka menu"
+      aria-expanded="false">
+      ☰
+    </button>
 
     <nav class="nav" id="mainNav">
+
       <a href="index.html">Beranda</a>
       <a href="profil.html">Profil</a>
       <a href="program.html" class="active">Program</a>
@@ -58,8 +78,19 @@
       <a href="bank-soal.html">Bank Soal</a>
       <a href="administrasi-kelas.html">Administrasi Kelas</a>
       <a href="pendaftaran.html">Pendaftaran</a>
-      <a href="pengumuman.html" class="nav-cta">Pengumuman ↗</a>
-    <a class="nav-admin" href="https://app.pagescms.org/github/gunjek-svg/website-sdn1-sungaiambawang/main" target="_blank" rel="noopener noreferrer" title="Masuk Admin Website">Admin</a></nav>
+
+      <a href="pengumuman.html" class="nav-cta">
+        Pengumuman ↗
+      </a>
+
+      <a class="nav-admin"
+         href="https://app.pagescms.org/github/gunjek-svg/website-sdn1-sungaiambawang/main"
+         target="_blank"
+         rel="noopener noreferrer">
+        Admin
+      </a>
+
+    </nav>
 
   </div>
 </header>
@@ -68,11 +99,18 @@
 
 <section class="page-hero">
   <div class="container">
+
     <div class="breadcrumb">
       <a href="index.html">Beranda</a> / Program
     </div>
+
     <h1>Program <em>Sekolah</em></h1>
-    <p>Ruang bagi peserta didik untuk belajar, berkarya, berkolaborasi, dan mengembangkan potensi.</p>
+
+    <p>
+      Ruang bagi peserta didik untuk belajar, berkarya,
+      berkolaborasi, dan mengembangkan potensi.
+    </p>
+
   </div>
 </section>
 
@@ -129,49 +167,43 @@
 </main>
 
 <footer class="footer">
+
   <div class="container footer-main">
 
     <a class="brand brand-footer" href="index.html">
-      <img src="assets/galeri/logo.png" alt="Logo Tut Wuri Handayani" class="brand-logo">
+
+      <img src="assets/galeri/logo.png"
+           alt="Logo Tut Wuri Handayani"
+           class="brand-logo">
+
       <div class="brand-text">
         <strong>SD NEGERI 1</strong>
         <small>SUNGAI AMBAWANG</small>
       </div>
+
     </a>
 
     <p>Berkarakter · Berprestasi · Berbudaya</p>
+
     <a href="index.html">Kembali ke Beranda ↑</a>
 
   </div>
 
   <div class="container footer-bottom">
-    <span>© <span data-year></span> SD Negeri 1 Sungai Ambawang</span>
+
+    <span>
+      © <span data-year></span>
+      SD Negeri 1 Sungai Ambawang
+    </span>
+
     <span>Website resmi sekolah</span>
+
   </div>
+
 </footer>
 
+<!-- JavaScript utama -->
 <script src="js/script.js"></script>
-
-<script>
-const menuToggle = document.getElementById('menuToggle');
-const mainNav = document.getElementById('mainNav');
-
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener('click', function() {
-    const opened = mainNav.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
-    menuToggle.textContent = opened ? '×' : '☰';
-  });
-
-  mainNav.querySelectorAll('a').forEach(function(link) {
-    link.addEventListener('click', function() {
-      mainNav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.textContent = '☰';
-    });
-  });
-}
-</script>
 
 </body>
 </html>
