@@ -846,8 +846,12 @@ const hasil = document.getElementById("hasil");
 let statusAktif = false;
 let sedangMengirim = false;
 let sudahBerhasil = false;
-let waktuTunggu = null;
-let idPengiriman = null;
+let idPengiriman = "";
+let jumlahPemeriksaan = 0;
+let jadwalPemeriksaan = null;
+
+const BATAS_PEMERIKSAAN = 60;
+const JEDA_PEMERIKSAAN = 2000;
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
@@ -875,74 +879,210 @@ mainNav.querySelectorAll("a").forEach(function(link) {
   });
 });
 
-/* TAMPILKAN STATUS PENDAFTARAN */
-function tampilkanStatus(data) {
-  if (
-    data &&
-    data.status === "ok" &&
-    data.pendaftaran === "BUKA"
-  ) {
-    statusAktif = true;
-    statusBox.className = "buka";
-    statusBox.textContent = "✓ PENDAFTARAN SEDANG DIBUKA";
-    isiForm.style.display = "block";
+/* JSONP */
+function panggilAppsScript(parameter, callback) {
+  const namaCallback =
+    "spmbCallback_" +
+    Date.now() +
+    "_" +
+    Math.random().toString(36).slice(2);
 
-    tombol.disabled = sedangMengirim || sudahBerhasil;
-
-  } else {
-    statusAktif = false;
-    statusBox.className = "tutup";
-    statusBox.textContent =
-      "MOHON MAAF, PENDAFTARAN SEDANG DITUTUP.";
-
-    isiForm.style.display = "none";
-  }
-}
-
-/* JSONP UNTUK MEMERIKSA STATUS */
-window.spmbStatusCallback = function(data) {
-  tampilkanStatus(data);
-};
-
-function periksaStatus() {
   const script = document.createElement("script");
+  let selesai = false;
 
-  script.src =
-    URL_APPS_SCRIPT +
-    "?callback=spmbStatusCallback&t=" +
-    Date.now();
+  const bersihkan = function() {
+    script.remove();
+    delete window[namaCallback];
+  };
 
+  const timer = setTimeout(function() {
+    if (selesai) return;
+
+    selesai = true;
+    bersihkan();
+    callback(null);
+  }, 12000);
+
+  window[namaCallback] = function(data) {
+    if (selesai) return;
+
+    selesai = true;
+    clearTimeout(timer);
+    bersihkan();
+    callback(data);
+  };
+
+  const query = new URLSearchParams({
+    callback: namaCallback,
+    t: Date.now(),
+    ...parameter
+  });
+
+  script.src = URL_APPS_SCRIPT + "?" + query.toString();
   script.onerror = function() {
-    statusAktif = false;
-    statusBox.className = "tutup";
-    statusBox.textContent =
-      "Status belum dapat diperiksa. Silakan muat ulang halaman.";
+    if (selesai) return;
 
-    isiForm.style.display = "none";
+    selesai = true;
+    clearTimeout(timer);
+    bersihkan();
+    callback(null);
   };
 
   document.body.appendChild(script);
 }
 
-/* PERIKSA STATUS SAAT HALAMAN DIBUKA */
+/* PERIKSA STATUS PENDAFTARAN */
+function periksaStatus() {
+  statusBox.className = "";
+  statusBox.textContent = "Memeriksa status pendaftaran...";
+
+  panggilAppsScript({}, function(data) {
+    if (
+      data &&
+      data.status === "ok" &&
+      data.pendaftaran === "BUKA"
+    ) {
+      statusAktif = true;
+      statusBox.className = "buka";
+      statusBox.textContent =
+        "✓ PENDAFTARAN SEDANG DIBUKA";
+
+      isiForm.style.display = "block";
+      tombol.disabled = sedangMengirim || sudahBerhasil;
+
+    } else if (
+      data &&
+      data.status === "ok" &&
+      data.pendaftaran === "TUTUP"
+    ) {
+      statusAktif = false;
+      statusBox.className = "tutup";
+      statusBox.textContent =
+        "MOHON MAAF, PENDAFTARAN SEDANG DITUTUP.";
+
+      isiForm.style.display = "none";
+
+    } else {
+      statusAktif = false;
+      statusBox.className = "tutup";
+      statusBox.textContent =
+        "Status belum dapat diperiksa. Silakan muat ulang halaman.";
+
+      isiForm.style.display = "none";
+    }
+  });
+}
+
+/* PERIKSA APAKAH DATA SUDAH MASUK GOOGLE SHEETS */
+function periksaHasilPengiriman() {
+  if (!sedangMengirim || !idPengiriman) return;
+
+  jumlahPemeriksaan++;
+
+  panggilAppsScript(
+    { requestId: idPengiriman },
+    function(data) {
+
+      if (
+        data &&
+        data.status === "ok" &&
+        data.ditemukan === true &&
+        data.nomor
+      ) {
+        tampilkanBerhasil(data.nomor);
+        return;
+      }
+
+      if (jumlahPemeriksaan >= BATAS_PEMERIKSAAN) {
+        hasil.style.color = "#9a6700";
+        hasil.textContent =
+          "Data sedang menunggu verifikasi penyimpanan. " +
+          "Mohon jangan mengirim ulang formulir. " +
+          "Silakan hubungi pihak sekolah untuk memastikan pendaftaran.";
+
+        tombol.textContent = "Pengiriman Sedang Diperiksa";
+        return;
+      }
+
+      jadwalPemeriksaan = setTimeout(
+        periksaHasilPengiriman,
+        JEDA_PEMERIKSAAN
+      );
+    }
+  );
+}
+
+/* TAMPILKAN HASIL BERHASIL */
+function tampilkanBerhasil(nomor) {
+  sedangMengirim = false;
+  sudahBerhasil = true;
+
+  if (jadwalPemeriksaan) {
+    clearTimeout(jadwalPemeriksaan);
+  }
+
+  hasil.style.color = "#176b38";
+  hasil.style.background = "#e7f7ed";
+  hasil.style.border = "1px solid #c6ebd2";
+  hasil.style.borderRadius = "10px";
+  hasil.style.padding = "20px";
+
+  hasil.innerHTML =
+    "<div style='font-size:34px;margin-bottom:8px'>✓</div>" +
+    "<div style='font-size:19px;margin-bottom:8px'>" +
+    "PENDAFTARAN BERHASIL!" +
+    "</div>" +
+    "<div style='font-weight:500'>" +
+    "Data calon siswa telah berhasil dikirim dan tersimpan." +
+    "</div>" +
+    "<div style='margin-top:12px;font-size:15px'>" +
+    "<strong>Nomor Pendaftaran:</strong><br>" +
+    "<span style='font-size:20px'>" +
+    nomor +
+    "</span>" +
+    "</div>" +
+    "<div style='margin-top:12px;font-weight:500'>" +
+    "Silakan simpan nomor pendaftaran ini. " +
+    "Pihak sekolah akan melakukan pemeriksaan data selanjutnya." +
+    "</div>";
+
+  form.reset();
+
+  tombol.textContent = "Pendaftaran Berhasil";
+  tombol.disabled = true;
+
+  idPengiriman = "";
+}
+
+/* TAMPILKAN HASIL GAGAL */
+function tampilkanGagal(pesan) {
+  sedangMengirim = false;
+
+  hasil.style.color = "#a12626";
+  hasil.textContent =
+    pesan || "Pendaftaran gagal. Silakan hubungi pihak sekolah.";
+
+  tombol.disabled = !statusAktif;
+  tombol.textContent = "Kirim Pendaftaran";
+
+  idPengiriman = "";
+}
+
+/* STATUS SAAT HALAMAN DIBUKA */
 periksaStatus();
 
-/* KIRIM PENDAFTARAN */
+/* KIRIM FORMULIR */
 form.addEventListener("submit", function(e) {
   e.preventDefault();
 
-  if (sedangMengirim || sudahBerhasil) {
-    return;
-  }
+  if (sedangMengirim || sudahBerhasil) return;
 
   if (!statusAktif) {
     alert("Pendaftaran sedang ditutup.");
     return;
   }
 
-  if (!form.reportValidity()) {
-    return;
-  }
+  if (!form.reportValidity()) return;
 
   const data = Object.fromEntries(
     new FormData(form).entries()
@@ -958,7 +1098,6 @@ form.addEventListener("submit", function(e) {
     return;
   }
 
-  /* ID UNIK UNTUK MENCOCOKKAN KONFIRMASI */
   idPengiriman =
     (window.crypto && window.crypto.randomUUID)
       ? window.crypto.randomUUID()
@@ -968,19 +1107,26 @@ form.addEventListener("submit", function(e) {
   data.requestId = idPengiriman;
 
   sedangMengirim = true;
+  jumlahPemeriksaan = 0;
+
   tombol.disabled = true;
-  tombol.textContent = "Mengirim...";
+  tombol.textContent = "Mengirim Pendaftaran...";
 
+  hasil.style.background = "#eef5fb";
+  hasil.style.border = "1px solid #dbe8f3";
+  hasil.style.borderRadius = "9px";
+  hasil.style.padding = "15px";
   hasil.style.color = "#38536d";
-  hasil.textContent =
-    "Sedang menyimpan pendaftaran. Mohon jangan menutup halaman.";
 
-  /* FORM POST KE GOOGLE APPS SCRIPT */
+  hasil.textContent =
+    "Mengirim data pendaftaran. Mohon tunggu sebentar...";
+
   const kirimForm = document.createElement("form");
 
   kirimForm.method = "POST";
   kirimForm.action = URL_APPS_SCRIPT;
   kirimForm.target = "frameKirim";
+  kirimForm.style.display = "none";
 
   const payload = document.createElement("input");
 
@@ -994,76 +1140,11 @@ form.addEventListener("submit", function(e) {
   kirimForm.submit();
   kirimForm.remove();
 
-  /* PEMBERITAHUAN JIKA KONFIRMASI BELUM DITERIMA */
-  waktuTunggu = setTimeout(function() {
-    if (sedangMengirim) {
-      tombol.textContent = "Menunggu Konfirmasi...";
-
-      hasil.textContent =
-        "Konfirmasi belum diterima. Jangan mengirim ulang agar tidak terjadi data ganda. Silakan periksa Google Sheets atau hubungi pihak sekolah.";
-    }
-  }, 20000);
-});
-
-/* MENERIMA KONFIRMASI DARI GOOGLE APPS SCRIPT */
-window.addEventListener("message", function(event) {
-  if (
-    !event.data ||
-    event.data.type !== "spmb-result"
-  ) {
-    return;
-  }
-
-  if (!sedangMengirim) {
-    return;
-  }
-
-  const data = event.data.data;
-
-  if (!data || data.requestId !== idPengiriman) {
-    return;
-  }
-
-  clearTimeout(waktuTunggu);
-
-  if (data.sukses) {
-    /* PENDAFTARAN BERHASIL */
-    sudahBerhasil = true;
-    sedangMengirim = false;
-
-    hasil.style.color = "#176b38";
-    hasil.textContent =
-      "✓ PENDAFTARAN BERHASIL! Nomor pendaftaran: " +
-      data.nomor;
-
-    form.reset();
-
-    tombol.textContent = "Pendaftaran Terkirim";
-    tombol.disabled = true;
-
-    idPengiriman = null;
-
-  } else {
-    /* PENDAFTARAN GAGAL */
-    sedangMengirim = false;
-
-    hasil.style.color = "#a12626";
-    hasil.textContent =
-      data.pesan ||
-      "Pendaftaran gagal. Silakan hubungi pihak sekolah.";
-
-    tombol.disabled = !statusAktif;
-    tombol.textContent = "Kirim Pendaftaran";
-
-    idPengiriman = null;
-  }
-});
-
-/* PEMERIKSAAN ULANG STATUS SAAT KEMBALI KE HALAMAN */
-window.addEventListener("pageshow", function() {
-  if (!sedangMengirim && !sudahBerhasil) {
-    periksaStatus();
-  }
+  // Mulai pemeriksaan Google Sheets setelah pengiriman
+  jadwalPemeriksaan = setTimeout(
+    periksaHasilPengiriman,
+    1500
+  );
 });
 </script>
 
