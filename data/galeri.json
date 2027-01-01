@@ -1,0 +1,32 @@
+[
+  {
+    "judul": "EKSTRAKURIKULER HADROH",
+    "foto": "/assets/galeri/hadroh1.jpg",
+    "deskripsi": "Kegiatan ekstrakurikuler hadroh."
+  },
+  {
+    "judul": "KEGIATAN SISWA",
+    "foto": "/assets/galeri/kegiatan-siswa.jpg",
+    "deskripsi": "Aktivitas peserta didik."
+  },
+  {
+    "judul": "PEMBELAJARAN KOMPUTER",
+    "foto": "/assets/galeri/komputer.jpg",
+    "deskripsi": "Kegiatan pembelajaran komputer."
+  },
+  {
+    "judul": "KEGIATAN ORANG TUA",
+    "foto": "/assets/galeri/orang-tua.jpg",
+    "deskripsi": "Keterlibatan orang tua dalam kegiatan sekolah."
+  },
+  {
+    "judul": "PAGUYUBAN SEKOLAH",
+    "foto": "/assets/galeri/paguyuban.jpg",
+    "deskripsi": "Kebersamaan warga sekolah."
+  },
+  {
+    "judul": "EKSTRAKURIKULER PRAMUKA",
+    "foto": "/assets/galeri/pramuka.jpg",
+    "deskripsi": "Kegiatan ekstrakurikuler pramuka."
+  }
+]

@@ -58,7 +58,7 @@
       <a href="administrasi-kelas.html">Administrasi Kelas</a>
       <a href="pendaftaran.html">Pendaftaran</a>
       <a class="nav-cta" href="pengumuman.html">Pengumuman ↗</a>
-    </nav>
+    <a href="perpustakaan.html">Perpustakaan</a><a href="unduhan.html">Unduhan</a></nav>
 
   </div>
 </header>
@@ -83,33 +83,7 @@
         Halaman berita telah disiapkan. Tambahkan berita kegiatan sekolah beserta tanggal dan foto dokumentasi saat tersedia.
       </div>
 
-      <div class="cards" style="margin-top:25px">
-
-        <article class="card">
-          <span class="news-date">BERITA SEKOLAH</span>
-          <h3>Kegiatan dan Kabar Sekolah</h3>
-          <p class="muted">
-            Publikasikan cerita kegiatan pembelajaran, kebersamaan, dan aktivitas warga sekolah.
-          </p>
-        </article>
-
-        <article class="card">
-          <span class="news-date">PRESTASI</span>
-          <h3>Apresiasi Karya dan Prestasi</h3>
-          <p class="muted">
-            Bagikan pencapaian peserta didik serta berbagai kegiatan positif sekolah.
-          </p>
-        </article>
-
-        <article class="card">
-          <span class="news-date">INFORMASI</span>
-          <h3>Informasi untuk Orang Tua</h3>
-          <p class="muted">
-            Sampaikan informasi penting agar mudah diakses orang tua dan masyarakat.
-          </p>
-        </article>
-
-      </div>
+      <div class="cards" id="newsList" style="margin-top:25px"></div>
     </div>
   </section>
 
@@ -138,5 +112,29 @@
 </footer>
 
 <script src="js/script.js"></script>
+
+<script>
+(async function () {
+  const list = document.getElementById('newsList');
+  if (!list) return;
+  try {
+    const response = await fetch('data/berita.json');
+    if (!response.ok) throw new Error('Data berita tidak dapat dimuat');
+    const items = await response.json();
+    list.innerHTML = items.map(item => `
+      <article class="card">
+        ${item.foto ? `<img src="${item.foto}" alt="" loading="lazy" style="width:100%;border-radius:12px;object-fit:cover;max-height:220px">` : ''}
+        <span class="news-date">${item.tanggal || 'BERITA SEKOLAH'}</span>
+        <h3>${item.judul || ''}</h3>
+        <p class="muted">${item.ringkasan || ''}</p>
+        ${item.isi ? `<details><summary>Baca selengkapnya</summary><div>${item.isi}</div></details>` : ''}
+      </article>`).join('');
+    if (!items.length) list.innerHTML = '<p class="muted">Berita sekolah akan ditampilkan di sini.</p>';
+  } catch (error) {
+    list.innerHTML = '<p class="muted">Berita sedang diperbarui. Silakan coba kembali.</p>';
+  }
+})();
+</script>
+
 </body>
 </html>

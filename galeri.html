@@ -58,6 +58,8 @@
       <a href="bank-soal.html">Bank Soal</a>
       <a href="administrasi-kelas.html">Administrasi Kelas</a>
       <a href="pendaftaran.html">Pendaftaran</a>
+      <a href="perpustakaan.html">Perpustakaan</a>
+      <a href="unduhan.html">Unduhan</a>
       <a href="pengumuman.html" class="nav-cta">Pengumuman ↗</a>
     </nav>
 
@@ -83,39 +85,7 @@
       Galeri sekolah menampilkan berbagai dokumentasi kegiatan, aktivitas pembelajaran, serta momen kebersamaan warga SDN 1 Sungai Ambawang sebagai gambaran nyata kehidupan dan perkembangan sekolah.
     </div>
 
-    <div class="gallery-grid" style="margin-top:25px">
-
-      <div class="gallery-tile">
-        <img src="assets/galeri/hadroh1.jpg" alt="Kegiatan Hadroh">
-        <div>EKSTRAKURIKULER HADROH</div>
-      </div>
-
-      <div class="gallery-tile">
-        <img src="assets/galeri/kegiatan-siswa.jpg" alt="Kegiatan Siswa">
-        <div>KEGIATAN SISWA</div>
-      </div>
-
-      <div class="gallery-tile">
-        <img src="assets/galeri/komputer.jpg" alt="Pembelajaran Komputer">
-        <div>PEMBELAJARAN KOMPUTER</div>
-      </div>
-
-      <div class="gallery-tile">
-        <img src="assets/galeri/orang-tua.jpg" alt="Kegiatan Orang Tua">
-        <div>KEGIATAN ORANG TUA</div>
-      </div>
-
-      <div class="gallery-tile">
-        <img src="assets/galeri/paguyuban.jpg" alt="Paguyuban Sekolah">
-        <div>PAGUYUBAN SEKOLAH</div>
-      </div>
-
-      <div class="gallery-tile">
-        <img src="assets/galeri/pramuka.jpg" alt="Kegiatan Pramuka">
-        <div>EKSTRAKURIKULER PRAMUKA</div>
-      </div>
-
-    </div>
+    <div class="gallery-grid" id="galleryGrid" style="margin-top:25px"></div>
 
   </div>
 </section>
@@ -165,6 +135,27 @@ if (menuToggle && mainNav) {
     });
   });
 }
+</script>
+
+
+<script>
+(async function () {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  try {
+    const response = await fetch('data/galeri.json');
+    if (!response.ok) throw new Error('Data galeri tidak dapat dimuat');
+    const items = await response.json();
+    grid.innerHTML = items.map(item => `
+      <div class="gallery-tile">
+        <img src="${item.foto}" alt="${item.judul || 'Dokumentasi sekolah'}" loading="lazy">
+        <div>${item.judul || ''}</div>
+      </div>`).join('');
+    if (!items.length) grid.innerHTML = '<p class="muted">Belum ada foto yang dipublikasikan.</p>';
+  } catch (error) {
+    grid.innerHTML = '<p class="muted">Galeri sedang diperbarui. Silakan coba kembali.</p>';
+  }
+})();
 </script>
 
 </body>
