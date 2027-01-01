@@ -920,6 +920,7 @@ const frame = document.getElementById("frameKirim");
 let statusAktif = false;
 let sedangMengirim = false;
 let waktuTunggu = null;
+let idPengiriman = null;
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -999,6 +1000,11 @@ form.addEventListener("submit", function(e) {
   const data = Object.fromEntries(
     new FormData(form).entries()
   );
+  idPengiriman = (window.crypto && crypto.randomUUID)
+  ? crypto.randomUUID()
+  : Date.now() + "-" + Math.random().toString(36).slice(2);
+
+data.requestId = idPengiriman;
 
   if (!/^\d{16}$/.test(data.nik)) {
     alert("NIK harus terdiri dari 16 angka.");
@@ -1042,9 +1048,52 @@ form.addEventListener("submit", function(e) {
 });
 
 window.addEventListener("message", function(event) {
-  if (event.source !== frame.contentWindow) {
+
+  if (!event.data || event.data.type !== "spmb-result") {
     return;
   }
+
+  if (!sedangMengirim) {
+    return;
+  }
+
+  const data = event.data.data;
+
+  if (!data || data.requestId !== idPengiriman) {
+    return;
+  }
+
+  clearTimeout(waktuTunggu);
+
+  if (data.sukses) {
+
+    hasil.style.color = "#176b38";
+
+    hasil.textContent =
+      "✓ PENDAFTARAN BERHASIL! Nomor pendaftaran: " +
+      data.nomor;
+
+    form.reset();
+
+    tombol.textContent = "Pendaftaran Terkirim";
+    tombol.disabled = true;
+
+  } else {
+
+    hasil.style.color = "#a12626";
+
+    hasil.textContent =
+      data.pesan || "Pendaftaran gagal. Silakan hubungi pihak sekolah.";
+
+    sedangMengirim = false;
+    idPengiriman = null;
+
+    tombol.disabled = false;
+    tombol.textContent = "Kirim Pendaftaran";
+  }
+
+  periksaStatus();
+});
 
   if (!event.data || event.data.type !== "spmb-result") {
     return;
