@@ -24,13 +24,9 @@
   --white:#fff;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
-html {
-  scroll-behavior:smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
   margin:0;
@@ -41,9 +37,7 @@ body {
   color:var(--ink);
 }
 
-a {
-  text-decoration:none;
-}
+a { text-decoration:none; }
 
 .container {
   width:min(1120px,calc(100% - 44px));
@@ -51,7 +45,6 @@ a {
 }
 
 /* TOPBAR */
-
 .topbar {
   background:var(--deep);
   color:#dce6ef;
@@ -66,7 +59,6 @@ a {
 }
 
 /* HEADER */
-
 .header {
   background:#fff;
   position:sticky;
@@ -105,9 +97,7 @@ a {
   line-height:1.3;
 }
 
-.brand-text strong {
-  font-size:13px;
-}
+.brand-text strong { font-size:13px; }
 
 .brand-text small {
   margin-top:4px;
@@ -155,7 +145,6 @@ a {
 }
 
 /* HERO */
-
 .page-hero {
   background:
     radial-gradient(circle at 85% 20%,#d9ad5828,transparent 28%),
@@ -170,9 +159,7 @@ a {
   margin-bottom:20px;
 }
 
-.breadcrumb a {
-  color:#f1d39a;
-}
+.breadcrumb a { color:#f1d39a; }
 
 .hero-label {
   color:#f1d39a;
@@ -190,9 +177,7 @@ a {
   letter-spacing:-1px;
 }
 
-.page-hero h1 span {
-  color:var(--gold);
-}
+.page-hero h1 span { color:var(--gold); }
 
 .page-hero p {
   max-width:650px;
@@ -202,10 +187,7 @@ a {
 }
 
 /* FORM SECTION */
-
-.section {
-  padding:55px 0 75px;
-}
+.section { padding:55px 0 75px; }
 
 .form-layout {
   display:grid;
@@ -222,9 +204,7 @@ a {
   box-shadow:0 8px 28px rgba(10,40,70,.055);
 }
 
-.form-heading {
-  margin-bottom:25px;
-}
+.form-heading { margin-bottom:25px; }
 
 .form-heading .eyebrow {
   color:#aa7b34;
@@ -257,12 +237,9 @@ a {
   margin-bottom:22px;
 }
 
-.note strong {
-  color:var(--navy);
-}
+.note strong { color:var(--navy); }
 
 /* STATUS */
-
 #statusBox {
   padding:16px;
   border-radius:9px;
@@ -286,7 +263,6 @@ a {
 }
 
 /* FORM INPUT */
-
 .form-section-title {
   font-family:'Plus Jakarta Sans',sans-serif;
   color:var(--navy);
@@ -317,9 +293,7 @@ a {
   gap:0 18px;
 }
 
-.field-full {
-  grid-column:1/-1;
-}
+.field-full { grid-column:1/-1; }
 
 label {
   display:block;
@@ -329,9 +303,7 @@ label {
   margin:14px 0 7px;
 }
 
-.required {
-  color:#c0392b;
-}
+.required { color:#c0392b; }
 
 input,
 select,
@@ -361,12 +333,9 @@ textarea {
 }
 
 input::placeholder,
-textarea::placeholder {
-  color:#a0acb9;
-}
+textarea::placeholder { color:#a0acb9; }
 
 /* CHECKBOX */
-
 .check {
   display:flex;
   align-items:flex-start;
@@ -386,7 +355,6 @@ textarea::placeholder {
 }
 
 /* BUTTON */
-
 button[type="submit"] {
   width:100%;
   padding:15px;
@@ -422,7 +390,6 @@ button[type="submit"]:disabled {
 }
 
 /* SIDE INFORMATION */
-
 .side-card {
   background:white;
   border:1px solid var(--line);
@@ -480,7 +447,6 @@ button[type="submit"]:disabled {
 }
 
 /* FOOTER */
-
 .footer {
   background:var(--deep);
   color:#dce6ef;
@@ -514,9 +480,7 @@ button[type="submit"]:disabled {
   line-height:1.3;
 }
 
-.footer-brand strong {
-  font-size:13px;
-}
+.footer-brand strong { font-size:13px; }
 
 .footer-brand small {
   font-size:9px;
@@ -548,11 +512,8 @@ button[type="submit"]:disabled {
 }
 
 /* RESPONSIVE */
-
 @media(max-width:1000px) {
-  .menu-toggle {
-    display:block;
-  }
+  .menu-toggle { display:block; }
 
   .nav {
     display:none;
@@ -567,22 +528,15 @@ button[type="submit"]:disabled {
     align-items:stretch;
   }
 
-  .nav.open {
-    display:flex;
-  }
-
-  .nav a {
-    padding:12px;
-  }
+  .nav.open { display:flex; }
+  .nav a { padding:12px; }
 
   .nav a.nav-cta {
     margin:5px 0 0;
     text-align:center;
   }
 
-  .form-layout {
-    grid-template-columns:1fr;
-  }
+  .form-layout { grid-template-columns:1fr; }
 
   .side-column {
     display:grid;
@@ -592,49 +546,20 @@ button[type="submit"]:disabled {
 }
 
 @media(max-width:680px) {
-  .container {
-    width:calc(100% - 34px);
-  }
+  .container { width:calc(100% - 34px); }
+  .topbar-right { display:none; }
+  .nav-wrap { min-height:72px; }
+  .nav { top:72px; }
 
-  .topbar-right {
-    display:none;
-  }
+  .page-hero { padding:45px 0 52px; }
+  .section { padding:35px 0 55px; }
+  .card { padding:21px 17px; }
 
-  .nav-wrap {
-    min-height:72px;
-  }
+  .form-heading h2 { font-size:21px; }
+  .field-grid { grid-template-columns:1fr; }
+  .field-full { grid-column:auto; }
 
-  .nav {
-    top:72px;
-  }
-
-  .page-hero {
-    padding:45px 0 52px;
-  }
-
-  .section {
-    padding:35px 0 55px;
-  }
-
-  .card {
-    padding:21px 17px;
-  }
-
-  .form-heading h2 {
-    font-size:21px;
-  }
-
-  .field-grid {
-    grid-template-columns:1fr;
-  }
-
-  .field-full {
-    grid-column:auto;
-  }
-
-  .side-column {
-    grid-template-columns:1fr;
-  }
+  .side-column { grid-template-columns:1fr; }
 
   .footer-main {
     align-items:flex-start;
@@ -728,7 +653,7 @@ button[type="submit"]:disabled {
         <form id="formPendaftaran">
 
           <h3 class="form-section-title">
-            <span> A </span>
+            <span>A</span>
             Identitas Calon Siswa
           </h3>
 
@@ -908,6 +833,8 @@ button[type="submit"]:disabled {
 </footer>
 
 <script>
+"use strict";
+
 const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzRY-VsTchp7ar5RjtFtH8GJZIWU1SKdcBlRwvxr-OuTvSrBHvAJrYKQq5pciMYjseA/exec";
 
 const statusBox = document.getElementById("statusBox");
@@ -915,21 +842,28 @@ const isiForm = document.getElementById("isiForm");
 const form = document.getElementById("formPendaftaran");
 const tombol = document.getElementById("tombolKirim");
 const hasil = document.getElementById("hasil");
-const frame = document.getElementById("frameKirim");
 
 let statusAktif = false;
 let sedangMengirim = false;
+let sudahBerhasil = false;
 let waktuTunggu = null;
 let idPengiriman = null;
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
+/* MENU MOBILE */
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
 menuToggle.addEventListener("click", function() {
   const opened = mainNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", opened ? "true" : "false");
+
+  menuToggle.setAttribute(
+    "aria-expanded",
+    opened ? "true" : "false"
+  );
+
   menuToggle.textContent = opened ? "×" : "☰";
 });
 
@@ -941,24 +875,31 @@ mainNav.querySelectorAll("a").forEach(function(link) {
   });
 });
 
+/* TAMPILKAN STATUS PENDAFTARAN */
 function tampilkanStatus(data) {
-  if (data && data.status === "ok" && data.pendaftaran === "BUKA") {
+  if (
+    data &&
+    data.status === "ok" &&
+    data.pendaftaran === "BUKA"
+  ) {
     statusAktif = true;
     statusBox.className = "buka";
     statusBox.textContent = "✓ PENDAFTARAN SEDANG DIBUKA";
     isiForm.style.display = "block";
 
-    if (!sedangMengirim) {
-      tombol.disabled = false;
-    }
+    tombol.disabled = sedangMengirim || sudahBerhasil;
+
   } else {
     statusAktif = false;
     statusBox.className = "tutup";
-    statusBox.textContent = "MOHON MAAF, PENDAFTARAN SEDANG DITUTUP.";
+    statusBox.textContent =
+      "MOHON MAAF, PENDAFTARAN SEDANG DITUTUP.";
+
     isiForm.style.display = "none";
   }
 }
 
+/* JSONP UNTUK MEMERIKSA STATUS */
 window.spmbStatusCallback = function(data) {
   tampilkanStatus(data);
 };
@@ -966,25 +907,31 @@ window.spmbStatusCallback = function(data) {
 function periksaStatus() {
   const script = document.createElement("script");
 
-  script.src = URL_APPS_SCRIPT +
-    "?callback=spmbStatusCallback&t=" + Date.now();
+  script.src =
+    URL_APPS_SCRIPT +
+    "?callback=spmbStatusCallback&t=" +
+    Date.now();
 
   script.onerror = function() {
+    statusAktif = false;
     statusBox.className = "tutup";
     statusBox.textContent =
       "Status belum dapat diperiksa. Silakan muat ulang halaman.";
+
     isiForm.style.display = "none";
   };
 
   document.body.appendChild(script);
 }
 
+/* PERIKSA STATUS SAAT HALAMAN DIBUKA */
 periksaStatus();
 
+/* KIRIM PENDAFTARAN */
 form.addEventListener("submit", function(e) {
   e.preventDefault();
 
-  if (sedangMengirim) {
+  if (sedangMengirim || sudahBerhasil) {
     return;
   }
 
@@ -1000,11 +947,6 @@ form.addEventListener("submit", function(e) {
   const data = Object.fromEntries(
     new FormData(form).entries()
   );
-  idPengiriman = (window.crypto && crypto.randomUUID)
-  ? crypto.randomUUID()
-  : Date.now() + "-" + Math.random().toString(36).slice(2);
-
-data.requestId = idPengiriman;
 
   if (!/^\d{16}$/.test(data.nik)) {
     alert("NIK harus terdiri dari 16 angka.");
@@ -1016,18 +958,32 @@ data.requestId = idPengiriman;
     return;
   }
 
+  /* ID UNIK UNTUK MENCOCOKKAN KONFIRMASI */
+  idPengiriman =
+    (window.crypto && window.crypto.randomUUID)
+      ? window.crypto.randomUUID()
+      : Date.now() + "-" +
+        Math.random().toString(36).slice(2);
+
+  data.requestId = idPengiriman;
+
   sedangMengirim = true;
   tombol.disabled = true;
   tombol.textContent = "Mengirim...";
+
+  hasil.style.color = "#38536d";
   hasil.textContent =
     "Sedang menyimpan pendaftaran. Mohon jangan menutup halaman.";
 
+  /* FORM POST KE GOOGLE APPS SCRIPT */
   const kirimForm = document.createElement("form");
+
   kirimForm.method = "POST";
   kirimForm.action = URL_APPS_SCRIPT;
   kirimForm.target = "frameKirim";
 
   const payload = document.createElement("input");
+
   payload.type = "hidden";
   payload.name = "payload";
   payload.value = JSON.stringify(data);
@@ -1038,18 +994,23 @@ data.requestId = idPengiriman;
   kirimForm.submit();
   kirimForm.remove();
 
+  /* PEMBERITAHUAN JIKA KONFIRMASI BELUM DITERIMA */
   waktuTunggu = setTimeout(function() {
     if (sedangMengirim) {
       tombol.textContent = "Menunggu Konfirmasi...";
+
       hasil.textContent =
-        "Pengiriman sedang menunggu konfirmasi. Jangan mengirim ulang. Silakan hubungi pihak sekolah untuk memastikan pendaftaran.";
+        "Konfirmasi belum diterima. Jangan mengirim ulang agar tidak terjadi data ganda. Silakan periksa Google Sheets atau hubungi pihak sekolah.";
     }
   }, 20000);
 });
 
+/* MENERIMA KONFIRMASI DARI GOOGLE APPS SCRIPT */
 window.addEventListener("message", function(event) {
-
-  if (!event.data || event.data.type !== "spmb-result") {
+  if (
+    !event.data ||
+    event.data.type !== "spmb-result"
+  ) {
     return;
   }
 
@@ -1066,9 +1027,11 @@ window.addEventListener("message", function(event) {
   clearTimeout(waktuTunggu);
 
   if (data.sukses) {
+    /* PENDAFTARAN BERHASIL */
+    sudahBerhasil = true;
+    sedangMengirim = false;
 
     hasil.style.color = "#176b38";
-
     hasil.textContent =
       "✓ PENDAFTARAN BERHASIL! Nomor pendaftaran: " +
       data.nomor;
@@ -1078,53 +1041,29 @@ window.addEventListener("message", function(event) {
     tombol.textContent = "Pendaftaran Terkirim";
     tombol.disabled = true;
 
-  } else {
-
-    hasil.style.color = "#a12626";
-
-    hasil.textContent =
-      data.pesan || "Pendaftaran gagal. Silakan hubungi pihak sekolah.";
-
-    sedangMengirim = false;
     idPengiriman = null;
 
-    tombol.disabled = false;
-    tombol.textContent = "Kirim Pendaftaran";
-  }
+  } else {
+    /* PENDAFTARAN GAGAL */
+    sedangMengirim = false;
 
-  periksaStatus();
+    hasil.style.color = "#a12626";
+    hasil.textContent =
+      data.pesan ||
+      "Pendaftaran gagal. Silakan hubungi pihak sekolah.";
+
+    tombol.disabled = !statusAktif;
+    tombol.textContent = "Kirim Pendaftaran";
+
+    idPengiriman = null;
+  }
 });
 
-  if (!event.data || event.data.type !== "spmb-result") {
-    return;
+/* PEMERIKSAAN ULANG STATUS SAAT KEMBALI KE HALAMAN */
+window.addEventListener("pageshow", function() {
+  if (!sedangMengirim && !sudahBerhasil) {
+    periksaStatus();
   }
-
-  if (!sedangMengirim) {
-    return;
-  }
-
-  const data = event.data.data;
-
-  clearTimeout(waktuTunggu);
-
-  if (data.sukses) {
-    hasil.textContent =
-      "PENDAFTARAN BERHASIL! Nomor pendaftaran: " + data.nomor;
-
-    form.reset();
-    tombol.textContent = "Pendaftaran Terkirim";
-    tombol.disabled = true;
-
-  } else {
-    hasil.textContent =
-      data.pesan || "Pendaftaran gagal. Silakan hubungi pihak sekolah.";
-
-    sedangMengirim = false;
-    tombol.disabled = false;
-    tombol.textContent = "Kirim Pendaftaran";
-  }
-
-  periksaStatus();
 });
 </script>
 
