@@ -603,3 +603,7 @@ a{color:inherit}
     margin:5px 0;
   }
 }
+
+
+/* Tautan admin CMS */
+.nav-admin { font-weight: 700; }
